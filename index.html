@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123d32">
+<title>حاجتي DZ | كل ما تحتاجه في مكان واحد</title>
+<style>
+:root{--green:#123d32;--green2:#176b50;--mint:#eaf4ef;--gold:#d6ad55;--ink:#18231f;--muted:#68766f;--line:#e3eae6;--bg:#f6f8f6;--white:#fff;--danger:#a33b36}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{background:var(--green);color:white;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:24px;font-weight:800;letter-spacing:.2px}.brand small{display:block;font-size:11px;font-weight:400;color:#d8e9df}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:10px 15px;font-weight:700}.btn-light{background:white;color:var(--green)}.btn-gold{background:var(--gold);color:#1f261f}.btn-green{background:var(--green2);color:white}.btn-outline{background:white;border:1px solid var(--line);color:var(--green)}.btn-danger{background:#fff0ef;color:var(--danger)}.hero{background:linear-gradient(125deg,#123d32,#1b7656);color:white;padding:34px 4% 38px}.hero-inner{max-width:1100px;margin:auto}.hero h1{font-size:clamp(25px,4vw,39px);margin:0 0 8px}.hero p{color:#dcebe3;margin:0 0 20px}.search{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;background:white;padding:9px;border-radius:14px;max-width:900px}.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);min-width:0}.wrap{max-width:1100px;margin:24px auto;padding:0 16px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-head h2{font-size:21px;margin:0}.muted{color:var(--muted);font-size:13px}.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.cat{background:white;border:1px solid var(--line);border-radius:13px;padding:15px 8px;text-align:center;color:var(--ink);font-weight:700}.cat span{display:block;font-size:25px;margin-bottom:4px}.cat.active{border-color:var(--green2);background:var(--mint);color:var(--green)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:15px 0}.toolbar .field{max-width:220px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:8px}.pill{display:inline-flex;align-self:flex-start;background:var(--mint);color:var(--green);font-size:11px;padding:3px 9px;border-radius:20px;font-weight:700}.card h3{font-size:17px;margin:0}.card p{margin:0;color:var(--muted);font-size:13px;white-space:pre-wrap}.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:12px}.price{font-weight:800;color:var(--green2)}.empty{background:white;border:1px dashed #bdcbc2;border-radius:14px;padding:28px;text-align:center;color:var(--muted);grid-column:1/-1}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form-grid .full{grid-column:1/-1}label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}.help{font-size:12px;color:var(--muted);margin-top:5px}.hidden{display:none!important}.admin-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.admin-row:last-child{border:0}.footer{background:#102f28;color:#d7e4dd;padding:22px 16px;text-align:center;margin-top:40px;font-size:12px}.notice{background:#fff8e7;border:1px solid #f0dfb4;color:#59471f;padding:12px;border-radius:10px;font-size:12px;margin:12px 0}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.tab{background:#f0f4f1;border:0;border-radius:9px;padding:8px 12px;color:var(--green);font-weight:700}.tab.active{background:var(--green);color:white}.modal-back{position:fixed;inset:0;background:#0008;display:grid;place-items:center;padding:15px;z-index:10}.modal{background:white;border-radius:16px;padding:20px;width:min(540px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{margin:0 0 12px;font-size:20px}.x{border:0;background:#edf2ee;border-radius:8px;padding:5px 10px}
+@media(max-width:720px){.search{grid-template-columns:1fr 1fr}.search input{grid-column:1/-1}.search button{grid-column:1/-1}.cats{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.top{padding:10px 4%}.brand{font-size:21px}}
+@media(max-width:430px){.cards{grid-template-columns:1fr}.cats{grid-template-columns:repeat(3,1fr)}.top-actions .btn{padding:8px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">حاجتي DZ <small>كل ما تحتاجه، في مكان واحد</small></div>
+  <div class="top-actions">
+    <button class="btn btn-light" onclick="openPost('offer')">＋ أضف إعلاناً</button>
+    <button class="btn btn-gold" onclick="openPost('request')">اطلب ما تحتاجه</button>
+    <button class="btn btn-outline" onclick="showAdmin()">إدارة المنصة</button>
+  </div>
+</header>
+<section class="hero">
+ <div class="hero-inner">
+  <h1>ما الذي تبحث عنه اليوم؟</h1>
+  <p>منتج، خدمة، فرصة عمل أو مساعدة — ابدأ البحث من هنا.</p>
+  <div class="search">
+   <input id="q" class="field" placeholder="اكتب ما تحتاجه...">
+   <select id="wilaya" class="field"><option value="">كل الولايات</option></select>
+   <select id="kind" class="field"><option value="">كل الأقسام</option><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option><option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option></select>
+   <button class="btn btn-gold" onclick="renderListings()">بحث</button>
+  </div>
+ </div>
+</section>
+<main class="wrap">
+ <section>
+  <div class="section-head"><h2>تصفح حسب احتياجك</h2><span class="muted">اختر قسماً للبدء</span></div>
+  <div class="cats" id="categories"></div>
+ </section>
+ <section style="margin-top:28px">
+  <div class="section-head"><h2 id="listingTitle">أحدث الإعلانات والطلبات</h2><span class="muted" id="count"></span></div>
+  <div class="toolbar">
+   <select id="sort" class="field" onchange="renderListings()"><option value="new">الأحدث أولاً</option><option value="old">الأقدم أولاً</option></select>
+   <button class="btn btn-outline" onclick="clearFilters()">إظهار الكل</button>
+  </div>
+  <div class="cards" id="listings"></div>
+ </section>
+ <section class="panel" style="margin-top:24px">
+  <h2 style="margin:0 0 6px;font-size:20px">لم تجد ما تبحث عنه؟</h2>
+  <p class="muted">انشر طلبك مجاناً، ودع مقدمي الخدمات أو البائعين يتواصلون معك.</p>
+  <button class="btn btn-green" onclick="openPost('request')">＋ أضف طلباً جديداً</button>
+ </section>
+ <div class="notice" id="connectionNotice">جارٍ الاتصال بقاعدة بيانات حاجتي DZ…</div>
+</main>
+<footer class="footer">حاجتي DZ © <span id="year"></span> — منصة تجريبية لربط الأفراد بالمنتجات والخدمات والفرص.<br>لا تمثل المنصة ضماناً لجودة العروض أو المعاملات بين المستخدمين.</footer>
+
+<div class="modal-back hidden" id="postModal">
+ <div class="modal">
+  <div class="modal-head"><h2 id="postTitle">إضافة إعلان</h2><button class="x" onclick="closeModal('postModal')">✕</button></div>
+  <form id="postForm" onsubmit="savePost(event)">
+   <div class="form-grid">
+    <div><label>نوع المنشور</label><select class="field" id="postType"><option value="offer">أعرض منتجاً أو خدمة</option><option value="request">أبحث عن منتج أو خدمة</option></select></div>
+    <div><label>القسم</label><select class="field" id="postCategory" required><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option><option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option></select></div>
+    <div class="full"><label>العنوان</label><input class="field" id="postName" required maxlength="80" placeholder="مثلاً: كهربائي منازل أو أبحث عن حاسوب"></div>
+    <div class="full"><label>التفاصيل</label><textarea class="field" id="postDesc" rows="3" maxlength="600" placeholder="اكتب التفاصيل المهمة بوضوح"></textarea></div>
+    <div><label>الولاية</label><select class="field" id="postWilaya" required></select></div>
+    <div><label>البلدية</label><input class="field" id="postTown" placeholder="اسم البلدية"></div>
+    <div><label>السعر (اختياري بالدينار)</label><input class="field" id="postPrice" type="number" min="0" placeholder="اتركه فارغاً إن لم ينطبق"></div>
+    <div><label>رقم واتساب أو الهاتف</label><input class="field" id="postPhone" inputmode="tel" placeholder="مثال: 0550123456"></div>
+    <div class="full"><label>اسم صاحب الإعلان</label><input class="field" id="postOwner" required maxlength="50" placeholder="الاسم أو اسم النشاط"></div>
+   </div>
+   <p class="help">لا تنشر أرقام أشخاص آخرين أو معلومات خاصة دون إذنهم. ستظهر بيانات التواصل التي تدخلها للزوار.</p>
+   <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-green" type="submit">نشر في هذه النسخة</button><button class="btn btn-outline" type="button" onclick="closeModal('postModal')">إلغاء</button></div>
+  </form>
+ </div>
+</div>
+
+<div class="modal-back hidden" id="adminModal">
+ <div class="modal">
+  <div class="modal-head"><h2>لوحة إدارة حاجتي DZ</h2><button class="x" onclick="closeModal('adminModal')">✕</button></div>
+  <div id="adminLogin">
+   <p class="muted">سجّل الدخول بحساب المدير الذي أنشأته في Supabase.</p>
+   <form onsubmit="adminLogin(event)">
+    <label>البريد الإلكتروني</label><input class="field" id="adminEmail" type="email" autocomplete="username" required>
+    <label style="margin-top:10px">كلمة المرور</label><input class="field" id="adminPassword" type="password" autocomplete="current-password" required>
+    <button class="btn btn-green" style="width:100%;margin-top:14px" type="submit">تسجيل الدخول</button>
+   </form>
+   <div id="adminLoginMessage" class="help" aria-live="polite"></div>
+  </div>
+  <div id="adminDashboard" class="hidden">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <span id="adminIdentity" class="muted"></span><button class="btn btn-outline" onclick="adminLogout()">تسجيل الخروج</button>
+   </div>
+   <div class="tabs" style="margin-top:14px">
+    <button class="tab active" onclick="adminTab('pending',this)">قيد المراجعة</button>
+    <button class="tab" onclick="adminTab('approved',this)">مقبولة</button>
+    <button class="tab" onclick="adminTab('rejected',this)">مرفوضة</button>
+    <button class="tab" onclick="adminTab('all',this)">الكل</button>
+    <button class="tab" onclick="adminTab('stats',this)">الإحصائيات</button>
+   </div>
+   <div id="adminContent"></div>
+  </div>
+ </div>
+</div>
+<script>
+const SUPABASE_URL="https://bqlhlgjuajfdkbslyrft.supabase.co";
+const SUPABASE_KEY="sb_publishable_0BDLWmeXS7lAicl2GcguEQ_dSMvaaEA";
+const TABLE="listings";
+const wilayas=["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
+const cats=[["🛍️","منتجات"],["🧰","خدمات"],["💼","عمل وفرص"],["📚","تعليم وتكوين"],["🏠","سكن وعقار"],["🚗","نقل"],["🤝","مساعدة واحتياجات اجتماعية"],["✨","أخرى"]];
+let posts=[];
+let activeCat="";
+let connectionReady=false;
+function headers(extra={}){return {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,...extra}}
+function setNotice(msg,isError=false){const n=document.getElementById("connectionNotice");if(n){n.textContent=msg;n.style.background=isError?"#fff0ef":"#fff8e7";n.style.color=isError?"#8b2924":"#59471f"}}
+function mapRow(r){return {id:r.id,type:r.post_type||"offer",category:r.category,name:r.title,desc:r.description||"",wilaya:r.wilaya||"",town:r.town||"",price:r.price||"",phone:r.phone||"",owner:r.owner_name||"",date:new Date(r.created_at).getTime(),status:r.status}}
+async function loadListings(){
+ try{
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=*&status=eq.approved&order=created_at.desc`,{headers:headers()});
+  if(!res.ok)throw new Error(await res.text());
+  posts=(await res.json()).map(mapRow);
+  connectionReady=true;
+  setNotice("متصل بقاعدة البيانات. الإعلانات المقبولة تظهر لجميع زوار المنصة. تحقّق من هوية الطرف الآخر قبل أي تعامل.");
+  renderListings();
+ }catch(err){
+  connectionReady=false;
+  setNotice("تعذر تحميل الإعلانات من قاعدة البيانات. تأكد من إعداد سياسات القراءة في Supabase ثم حدّث الصفحة.",true);
+  document.getElementById("listings").innerHTML='<div class="empty">لم نتمكن من تحميل الإعلانات حالياً. يرجى المحاولة لاحقاً.</div>';
+  document.getElementById("count").textContent="—";
+ }
+}
+function fillWilayas(){let opts='<option value="">كل الولايات</option>'+wilayas.map(w=>`<option>${w}</option>`).join("");document.getElementById("wilaya").innerHTML=opts;document.getElementById("postWilaya").innerHTML='<option value="">اختر الولاية</option>'+wilayas.map(w=>`<option>${w}</option>`).join("")}
+function renderCats(){document.getElementById("categories").innerHTML=cats.map(([icon,name])=>`<button class="cat ${activeCat===name?'active':''}" onclick="selectCat('${name}')"><span>${icon}</span>${name}</button>`).join("")}
+function selectCat(c){activeCat=activeCat===c?"":c;document.getElementById("kind").value=activeCat;renderCats();renderListings()}
+function clearFilters(){activeCat="";document.getElementById("q").value="";document.getElementById("wilaya").value="";document.getElementById("kind").value="";renderCats();renderListings()}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderListings(){
+ const q=document.getElementById("q").value.trim().toLowerCase(),w=document.getElementById("wilaya").value,c=document.getElementById("kind").value,sort=document.getElementById("sort").value;
+ let arr=posts.filter(p=>(!q||(p.name+" "+p.desc+" "+p.category+" "+p.town).toLowerCase().includes(q))&&(!w||p.wilaya===w)&&(!c||p.category===c));
+ arr.sort((a,b)=>sort==="old"?a.date-b.date:b.date-a.date);
+ document.getElementById("count").textContent=arr.length+" نتيجة";
+ document.getElementById("listingTitle").textContent=activeCat||"أحدث الإعلانات والطلبات";
+ document.getElementById("listings").innerHTML=arr.length?arr.map(p=>`<article class="card"><span class="pill">${p.type==="request"?"طلب":"عرض"} · ${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc||"لا توجد تفاصيل إضافية.")}</p><p>📍 ${esc([p.town,p.wilaya].filter(Boolean).join("، ")||"الموقع غير محدد")}</p><div class="card-foot"><span class="price">${p.price?esc(Number(p.price).toLocaleString("ar-DZ"))+" دج":"السعر عند التواصل"}</span><span>${esc(p.owner)}</span></div><div style="display:flex;gap:7px;margin-top:5px"><button class="btn btn-green" style="flex:1" onclick="contact('${String(p.id).replace(/'/g,"")}')">تواصل</button></div></article>`).join(""):'<div class="empty">لا توجد إعلانات مقبولة حالياً في هذا القسم. يمكنك نشر طلبك مجاناً.</div>';
+}
+function openPost(type){document.getElementById("postType").value=type;document.getElementById("postTitle").textContent=type==="request"?"أضف طلباً":"أضف إعلاناً";document.getElementById("postModal").classList.remove("hidden")}
+function closeModal(id){document.getElementById(id).classList.add("hidden")}
+async function savePost(e){
+ e.preventDefault();
+ if(!connectionReady){alert("الاتصال بقاعدة البيانات غير متاح حالياً. حاول بعد قليل.");return}
+ const payload={
+  post_type:document.getElementById("postType").value,
+  category:document.getElementById("postCategory").value,
+  title:document.getElementById("postName").value.trim(),
+  description:document.getElementById("postDesc").value.trim()||null,
+  wilaya:document.getElementById("postWilaya").value,
+  town:document.getElementById("postTown").value.trim()||null,
+  price:document.getElementById("postPrice").value||null,
+  phone:document.getElementById("postPhone").value.trim()||null,
+  owner_name:document.getElementById("postOwner").value.trim(),
+  status:"pending"
+ };
+ try{
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`,{method:"POST",headers:headers({"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify(payload)});
+  if(!res.ok)throw new Error(await res.text());
+  e.target.reset();closeModal("postModal");
+  alert("تم إرسال منشورك بنجاح، وهو الآن في انتظار مراجعة الإدارة قبل ظهوره للزوار.");
+ }catch(err){alert("لم نتمكن من إرسال المنشور. قد يكون السبب عدم إضافة عمود post_type أو عدم إعداد سياسة الإضافة في Supabase.")}
+}
+function contact(id){const p=posts.find(x=>String(x.id)===String(id));if(!p)return;if(!p.phone){alert("لم يضف صاحب الإعلان رقم تواصل.");return}let n=p.phone.replace(/\D/g,"");if(n.startsWith("0"))n="213"+n.slice(1);else if(!n.startsWith("213")&&n.length===9)n="213"+n;const msg=encodeURIComponent("مرحباً، تواصلت معك عبر منصة حاجتي DZ بخصوص: "+p.name);window.open("https://wa.me/"+n+"?text="+msg,"_blank")}
+let adminAccessToken="";
+let adminRows=[];
+let adminCurrentTab="pending";
+
+function showAdmin(){
+ document.getElementById("adminModal").classList.remove("hidden");
+ document.getElementById("adminLogin").classList.remove("hidden");
+ document.getElementById("adminDashboard").classList.add("hidden");
+ document.getElementById("adminLoginMessage").textContent="";
+}
+function adminHeaders(extra={}){return {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+adminAccessToken,...extra};}
+async function adminLogin(e){
+ e.preventDefault();
+ const msg=document.getElementById("adminLoginMessage");
+ const email=document.getElementById("adminEmail").value.trim();
+ const password=document.getElementById("adminPassword").value;
+ msg.textContent="جارٍ التحقق من بيانات الدخول...";
+ try{
+  const lr=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password})});
+  const ld=await lr.json();
+  if(!lr.ok)throw new Error(ld.msg||ld.message||"بيانات الدخول غير صحيحة.");
+  const rr=await fetch(`${SUPABASE_URL}/rest/v1/admin_users?select=user_id&user_id=eq.${encodeURIComponent(ld.user.id)}`,{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+ld.access_token}});
+  if(!rr.ok)throw new Error("تعذر التحقق من صلاحية المدير. راجع سياسات جدول admin_users.");
+  const roles=await rr.json();
+  if(!roles.length)throw new Error("هذا الحساب ليس مديراً مخولاً.");
+  adminAccessToken=ld.access_token;
+  document.getElementById("adminIdentity").textContent="المدير: "+email;
+  document.getElementById("adminLogin").classList.add("hidden");
+  document.getElementById("adminDashboard").classList.remove("hidden");
+  await loadAdminListings();
+  adminTab("pending");
+ }catch(err){msg.textContent=err.message||"حدث خطأ أثناء تسجيل الدخول.";}
+}
+async function loadAdminListings(){
+ const box=document.getElementById("adminContent");
+ box.innerHTML='<div class="empty">جارٍ تحميل الإعلانات...</div>';
+ try{
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=*&order=created_at.desc`,{headers:adminHeaders()});
+  if(res.status===401){adminLogout();throw new Error("انتهت جلسة الدخول. سجّل الدخول مجدداً.");}
+  if(!res.ok)throw new Error(await res.text());
+  adminRows=await res.json();adminRender();
+ }catch(err){box.innerHTML='<div class="notice">'+esc(err.message||"تعذر تحميل الإعلانات")+'</div>';}
+}
+function adminTab(tab){
+ adminCurrentTab=tab;
+ document.querySelectorAll("#adminDashboard .tab").forEach(b=>{
+  b.classList.toggle("active",b.getAttribute("onclick")?.includes("'"+tab+"'"));
+ });
+ adminRender();
+}
+function adminRender(){
+ const box=document.getElementById("adminContent");if(!box)return;
+ if(adminCurrentTab==="stats"){
+  const c={pending:0,approved:0,rejected:0};
+  adminRows.forEach(r=>{if(c[r.status]!==undefined)c[r.status]++;});
+  box.innerHTML=`<div class="cards" style="grid-template-columns:repeat(3,1fr)">
+   <div class="card"><span class="muted">قيد المراجعة</span><h2>${c.pending}</h2></div>
+   <div class="card"><span class="muted">مقبولة</span><h2>${c.approved}</h2></div>
+   <div class="card"><span class="muted">مرفوضة</span><h2>${c.rejected}</h2></div></div>`;
+  return;
+ }
+ const rows=adminCurrentTab==="all"?adminRows:adminRows.filter(r=>r.status===adminCurrentTab);
+ if(!rows.length){box.innerHTML='<div class="empty">لا توجد إعلانات في هذه القائمة.</div>';return;}
+ box.innerHTML=rows.map(r=>{
+  const id=String(r.id).replace(/'/g,"");
+  const actions=(r.status==="pending"
+   ? `<button class="btn btn-green" onclick="moderate('${id}','approved')">قبول</button><button class="btn btn-danger" onclick="moderate('${id}','rejected')">رفض</button>`
+   : (r.status==="rejected"?`<button class="btn btn-green" onclick="moderate('${id}','approved')">قبول الإعلان</button>`:`<button class="btn btn-danger" onclick="moderate('${id}','rejected')">رفض الإعلان</button>`))
+   + ` <button class="btn btn-danger" onclick="deleteListing('${id}')">حذف نهائي</button>`;
+  return `<div class="panel">
+   <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="pill">${r.post_type==="request"?"طلب":"عرض"} · ${esc(r.category||"")}</span><span class="muted">الحالة: ${esc(r.status||"")}</span></div>
+   <h3 style="margin:8px 0">${esc(r.title||"بلا عنوان")}</h3><p class="muted">${esc(r.description||"لا توجد تفاصيل إضافية.")}</p>
+   <p class="muted">📍 ${esc([r.town,r.wilaya].filter(Boolean).join("، ")||"الموقع غير محدد")} · ${esc(r.owner_name||"")}</p>
+   <p class="muted">${r.phone?"الهاتف: "+esc(r.phone):"لا يوجد رقم تواصل"} ${r.price?" · السعر: "+esc(r.price)+" دج":""}</p>
+   <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:10px">${actions}</div>
+  </div>`;
+ }).join("");
+}
+async function deleteListing(id){
+ if(!adminAccessToken){alert("انتهت جلسة المدير. سجّل الدخول مجدداً.");adminLogout();return;}
+ if(!confirm("تنبيه: سيتم حذف هذا الإعلان نهائياً من قاعدة البيانات، ولا يمكن التراجع عن ذلك. هل تريد المتابعة؟"))return;
+ try{
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(id)}`,{
+   method:"DELETE",
+   headers:adminHeaders({"Prefer":"return=minimal"})
+  });
+  if(res.status===401){adminLogout();throw new Error("انتهت جلسة الدخول. سجّل الدخول مجدداً.");}
+  if(!res.ok)throw new Error(await res.text());
+  adminRows=adminRows.filter(x=>String(x.id)!==String(id));
+  adminRender();
+  alert("تم حذف الإعلان نهائياً.");
+ }catch(err){alert("تعذر حذف الإعلان: "+(err.message||"خطأ غير معروف"));}
+}
+async function moderate(id,status){
+ if(!adminAccessToken){alert("انتهت جلسة المدير. سجّل الدخول مجدداً.");adminLogout();return;}
+ if(!confirm(status==="approved"?"هل تريد قبول الإعلان وإظهاره للزوار؟":"هل تريد رفض الإعلان؟"))return;
+ try{
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(id)}`,{method:"PATCH",headers:adminHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify({status})});
+  if(res.status===401){adminLogout();throw new Error("انتهت جلسة الدخول. سجّل الدخول مجدداً.");}
+  if(!res.ok)throw new Error(await res.text());
+  const row=adminRows.find(x=>String(x.id)===String(id));if(row)row.status=status;
+  adminRender();alert(status==="approved"?"تم قبول الإعلان وسيظهر للزوار.":"تم رفض الإعلان.");
+ }catch(err){alert("تعذر تحديث الإعلان: "+(err.message||"خطأ غير معروف"));}
+}
+function adminLogout(){
+ adminAccessToken="";adminRows=[];
+ document.getElementById("adminDashboard").classList.add("hidden");
+ document.getElementById("adminLogin").classList.remove("hidden");
+ document.getElementById("adminPassword").value="";
+ document.getElementById("adminLoginMessage").textContent="تم تسجيل الخروج.";
+}
+fillWilayas();renderCats();document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")renderListings()});
+loadListings();
+</script>
+</body>
+</html>

@@ -463,5 +463,20 @@ fillWilayas();const ew=document.getElementById("editWilaya");if(ew)ew.innerHTML=
 document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")renderListings()});
 loadListings();
 </script>
+
+<!-- Mobile fixed contact shortcut -->
+<a class="mobile-contact-fab" href="https://wa.me/213669453735?text=السلام%20عليكم،%20لدي%20استفسار%20حول%20منصة%20حاجتي%20DZ" target="_blank" rel="noopener noreferrer" aria-label="اتصل بإدارة حاجتي DZ عبر واتساب">
+  <span class="mobile-contact-icon" aria-hidden="true">☏</span><span>اتصل بنا</span>
+</a>
+<style id="mobile-contact-fab-style">
+.mobile-contact-fab{display:none}
+@media(max-width:600px){
+ .mobile-contact-fab{display:flex;position:fixed;right:16px;bottom:18px;z-index:9999;align-items:center;gap:9px;padding:12px 18px;border-radius:999px;background:linear-gradient(135deg,#087b45,#064b2e);color:#fff;text-decoration:none;font-weight:900;font-size:15px;box-shadow:0 5px 18px #003b2455;border:2px solid #e9bd4d;direction:rtl;
+ }
+ .mobile-contact-fab .mobile-contact-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#e9bd4d;color:#064b2e;font-size:20px;line-height:1}
+ .mobile-contact-fab:active{transform:scale(.97)}
+}
+</style>
+
 </body>
 </html>

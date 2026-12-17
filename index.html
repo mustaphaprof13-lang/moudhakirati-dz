@@ -464,7 +464,7 @@ fillWilayas();const ew=document.getElementById("editWilaya");if(ew)ew.innerHTML=
 document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")renderListings()});
 loadListings();
 function shareSite(){
- const shareData={title:"حاجتي DZ",text:"حاجتي DZ — كل ما تحتاجه في مكان واحد. تصفح المنصة وشاركها مع من تعرف.",url:window.location.href};
+ const shareData={title:"حاجتي DZ",url:"https://mustaphaprof13-lang.github.io/moudhakirati-dz/"};
  if(navigator.share){navigator.share(shareData).catch(()=>{});}
  else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareData.url).then(()=>alert("تم نسخ رابط حاجتي DZ. يمكنك مشاركته مع أصدقائك." )).catch(()=>prompt("انسخ رابط حاجتي DZ لمشاركته:",shareData.url));}
  else{prompt("انسخ رابط حاجتي DZ لمشاركته:",shareData.url);}

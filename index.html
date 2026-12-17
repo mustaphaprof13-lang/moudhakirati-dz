@@ -85,6 +85,7 @@ body{background:#f7faf7;color:var(--ink)}
 <button type="button" onclick="openPost('offer')">＋ أضف إعلانك</button>
 <button type="button" onclick="showHelp()">ⓘ كيف تعمل المنصة</button>
 <button type="button" onclick="showContact()">✉ اتصل بنا</button>
+<button type="button" onclick="shareSite()">↗ شارك حاجتي DZ</button>
 </nav>
 <section class="hero">
  <div class="hero-inner">
@@ -462,7 +463,20 @@ function adminLogout(){
 fillWilayas();const ew=document.getElementById("editWilaya");if(ew)ew.innerHTML=document.getElementById("postWilaya").innerHTML;renderCats();document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("q").addEventListener("keydown",e=>{if(e.key==="Enter")renderListings()});
 loadListings();
+function shareSite(){
+ const shareData={title:"حاجتي DZ",text:"حاجتي DZ — كل ما تحتاجه في مكان واحد. تصفح المنصة وشاركها مع من تعرف.",url:window.location.href};
+ if(navigator.share){navigator.share(shareData).catch(()=>{});}
+ else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareData.url).then(()=>alert("تم نسخ رابط حاجتي DZ. يمكنك مشاركته مع أصدقائك." )).catch(()=>prompt("انسخ رابط حاجتي DZ لمشاركته:",shareData.url));}
+ else{prompt("انسخ رابط حاجتي DZ لمشاركته:",shareData.url);}
+}
 </script>
+
+<!-- Mobile share shortcut -->
+<button class="mobile-share-fab" type="button" onclick="shareSite()" aria-label="شارك حاجتي DZ">↗ <span>شارك المنصة</span></button>
+<style id="mobile-share-fab-style">
+.mobile-share-fab{display:none}
+@media(max-width:600px){.mobile-share-fab{display:flex;position:fixed;left:16px;bottom:18px;z-index:9998;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:linear-gradient(135deg,#e9bd4d,#c99522);color:#064b2e;border:1px solid #fff;font-weight:900;font-size:14px;box-shadow:0 5px 18px #003b2433;direction:rtl;cursor:pointer}.mobile-share-fab:active{transform:scale(.97)}}
+</style>
 
 <!-- Mobile fixed contact shortcut -->
 <a class="mobile-contact-fab" href="https://wa.me/213669453735?text=السلام%20عليكم،%20لدي%20استفسار%20حول%20منصة%20حاجتي%20DZ" target="_blank" rel="noopener noreferrer" aria-label="اتصل بإدارة حاجتي DZ عبر واتساب">

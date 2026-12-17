@@ -77,7 +77,6 @@ body{background:#f7faf7;color:var(--ink)}
   <div class="top-actions">
     <button class="btn btn-light" onclick="openPost('offer')">＋ أضف إعلاناً</button>
     <button class="btn btn-gold" onclick="openPost('request')">اطلب ما تحتاجه</button>
-    <button class="btn btn-outline" onclick="showAdmin()">إدارة المنصة</button>
   </div>
 </header>
 <nav class="main-nav"><span>⌂ الرئيسية</span><span>▦ أقسام الإعلانات</span><span>＋ أضف إعلانك</span><span>ⓘ كيف تعمل المنصة</span><span>✉ اتصل بنا</span></nav>
@@ -353,6 +352,8 @@ function showAdmin(){
  document.getElementById("adminDashboard").classList.add("hidden");
  document.getElementById("adminLoginMessage").textContent="";
 }
+// Admin entry is intentionally hidden from the public navigation. Open the site with ?admin=1 to access the login dialog.
+window.addEventListener("DOMContentLoaded",()=>{if(new URLSearchParams(location.search).get("admin")==="1")showAdmin();});
 function adminHeaders(extra={}){return {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+adminAccessToken,...extra};}
 async function adminLogin(e){
  e.preventDefault();

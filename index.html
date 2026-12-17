@@ -54,7 +54,7 @@ body{background:#f7faf7;color:var(--ink)}
 .welcome-strip{background:linear-gradient(90deg,#043c25,#08783f 65%,#064b2e);padding-block:9px;font-size:12px;letter-spacing:.1px}
 .top{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);padding-block:14px;border-bottom:1px solid #e5eee7}
 .brand{display:flex;align-items:center;gap:8px;font-size:clamp(24px,3vw,34px);font-weight:900}.brand small{font-size:11px;line-height:1.5}
-.main-nav{position:relative;box-shadow:0 4px 15px #123d3208}.main-nav span{padding:4px 8px;border-radius:8px;cursor:pointer}.main-nav span:first-child{background:#eaf7ef;color:#08783f}
+.main-nav{position:relative;box-shadow:0 4px 15px #123d3208}.main-nav button{padding:7px 10px;border-radius:8px;cursor:pointer;border:0;background:transparent;color:inherit;font:inherit;font-weight:800;white-space:nowrap}.main-nav button:first-child{background:#eaf7ef;color:#08783f}.main-nav button:hover{background:#eaf7ef;color:#08783f}
 .hero{min-height:340px;padding:clamp(35px,5vw,68px) clamp(16px,5vw,70px) 32px;background:radial-gradient(circle at 15% 20%,#31a76b55 0 10%,transparent 30%),radial-gradient(circle at 90% 85%,#eac34b33 0 12%,transparent 33%),linear-gradient(115deg,#043b25 0%,#087844 52%,#0b9655 100%);border-bottom:5px solid var(--gold);overflow:hidden}
 .hero:before{content:"🇩🇿";position:absolute;left:clamp(12px,5vw,65px);top:12px;font-size:clamp(85px,15vw,170px);opacity:.18;filter:drop-shadow(0 15px 20px #001d10);transform:rotate(-8deg)}
 .hero:after{content:"ما تحتاجه اليوم…\A تجده في حاجتي";white-space:pre;position:absolute;left:7%;bottom:45px;font-size:clamp(22px,3.2vw,42px);font-weight:900;color:#fff8;line-height:1.3;pointer-events:none}
@@ -79,7 +79,13 @@ body{background:#f7faf7;color:var(--ink)}
     <button class="btn btn-gold" onclick="openPost('request')">اطلب ما تحتاجه</button>
   </div>
 </header>
-<nav class="main-nav"><span>⌂ الرئيسية</span><span>▦ أقسام الإعلانات</span><span>＋ أضف إعلانك</span><span>ⓘ كيف تعمل المنصة</span><span>✉ اتصل بنا</span></nav>
+<nav class="main-nav">
+<button type="button" onclick="goHome()">⌂ الرئيسية</button>
+<button type="button" onclick="goCategories()">▦ أقسام الإعلانات</button>
+<button type="button" onclick="openPost('offer')">＋ أضف إعلانك</button>
+<button type="button" onclick="showHelp()">ⓘ كيف تعمل المنصة</button>
+<button type="button" onclick="showContact()">✉ اتصل بنا</button>
+</nav>
 <section class="hero">
  <div class="hero-inner">
   <div class="hero-copy"><div class="hero-brandline">حاجتي <b>DZ</b></div><h1>منصة الإعلانات المبوبة في الجزائر</h1>
@@ -119,6 +125,12 @@ body{background:#f7faf7;color:var(--ink)}
  <div class="notice" id="connectionNotice">جارٍ الاتصال بقاعدة بيانات حاجتي DZ…</div>
 </main>
 <footer class="footer">حاجتي DZ © <span id="year"></span> — منصة تجريبية لربط الأفراد بالمنتجات والخدمات والفرص.<br>لا تمثل المنصة ضماناً لجودة العروض أو المعاملات بين المستخدمين.<div style="margin-top:10px"><button class="btn btn-outline" onclick="openOwnerModal()">إدارة إعلاني برقم الإعلان ورمز الملكية</button></div></footer>
+
+<div class="modal-back hidden" id="infoModal"><div class="modal">
+<div class="modal-head"><h2 id="infoTitle">معلومات المنصة</h2><button class="x" onclick="closeModal('infoModal')">✕</button></div>
+<div id="infoContent" style="line-height:1.9"></div>
+<button class="btn btn-green" style="margin-top:14px" onclick="closeModal('infoModal')">حسنًا</button>
+</div></div>
 
 <div class="modal-back hidden" id="postModal">
  <div class="modal">
@@ -249,8 +261,13 @@ function renderListings(){
  arr.sort((a,b)=>sort==="old"?a.date-b.date:b.date-a.date);
  document.getElementById("count").textContent=arr.length+" نتيجة";
  document.getElementById("listingTitle").textContent=activeCat||"أحدث الإعلانات والطلبات";
- document.getElementById("listings").innerHTML=arr.length?arr.map(p=>`<article class="card">${p.image_url?`<img class="listing-image" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:""}<span class="pill">${p.type==="request"?"طلب":"عرض"} · ${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc||"لا توجد تفاصيل إضافية.")}</p><p>📍 ${esc([p.town,p.wilaya].filter(Boolean).join("، ")||"الموقع غير محدد")}</p><div class="card-foot"><span class="price">${p.price?esc(Number(p.price).toLocaleString("ar-DZ"))+" دج":"السعر عند التواصل"}</span><span>${esc(p.owner)}</span></div><div style="display:flex;gap:7px;margin-top:5px"><button class="btn btn-green" style="flex:1" onclick="contact('${String(p.id).replace(/'/g,"")}')">تواصل</button></div></article>`).join(""):'<div class="empty">لا توجد إعلانات مقبولة حالياً في هذا القسم. يمكنك نشر طلبك مجاناً.</div>';
+ document.getElementById("listings").innerHTML=arr.length?arr.map(p=>`<article class="card">${p.image_url?`<img class="listing-image" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:""}<span class="pill">${p.type==="request"?"طلب":"عرض"} · ${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc||"لا توجد تفاصيل إضافية.")}</p><p>📍 ${esc([p.town,p.wilaya].filter(Boolean).join("، ")||"الموقع غير محدد")}</p><div class="card-foot"><span class="price">${p.price?esc(Number(p.price).toLocaleString("ar-DZ"))+" دج":"السعر عند التواصل"}</span><span>${esc(p.owner)}</span></div><div style="display:flex;gap:7px;margin-top:5px"><button class="btn btn-green" style="flex:1" onclick="contact('${String(p.id).replace(/'/g,"")}')">تواصل</button><button class="btn btn-outline" onclick="toggleFavorite('${String(p.id).replace(/'/g,"")}')" title="إضافة إلى المفضلة">♡ مفضلة</button></div></article>`).join(""):'<div class="empty">لا توجد إعلانات مقبولة حالياً في هذا القسم. يمكنك نشر طلبك مجاناً.</div>';
 }
+function goHome(){clearFilters();window.scrollTo({top:0,behavior:"smooth"});}
+function goCategories(){document.getElementById("categories").scrollIntoView({behavior:"smooth",block:"start"});}
+function showInfo(title,html){document.getElementById("infoTitle").textContent=title;document.getElementById("infoContent").innerHTML=html;document.getElementById("infoModal").classList.remove("hidden");}
+function showHelp(){showInfo("كيف تعمل منصة حاجتي DZ",'<ol><li>تصفح الأقسام أو ابحث بالكلمات وحدد الولاية.</li><li>افتح الإعلان واقرأ التفاصيل والسعر ومكان الإعلان.</li><li>اضغط «تواصل» للتواصل مع صاحب الإعلان عبر واتساب إذا أضاف رقمًا.</li><li>لإضافة عرض أو طلب، اضغط «أضف إعلانك» واملأ البيانات ثم انشر.</li><li>احتفظ برقم الإعلان ورمز الملكية لإدارته لاحقًا. المنشورات الجديدة تخضع للمراجعة قبل ظهورها.</li></ol><p><strong>تنبيه:</strong> تحقق من الطرف الآخر ولا ترسل أموالًا قبل التأكد.</p>');}
+function showContact(){showInfo("اتصل بنا",'<p>للاستفسار أو الإبلاغ عن مشكلة في إعلان، يرجى التواصل مع إدارة منصة حاجتي DZ.</p><p>قناة اتصال الإدارة لم تُضف بعد إلى هذه النسخة؛ لذلك لا نعرض رقمًا أو بريدًا غير مؤكد.</p><p>يمكنك استخدام زر «إدارة إعلاني» أسفل الصفحة لإدارة إعلانك برقم الإعلان ورمز الملكية.</p>');}
 function openOwnerModal(){document.getElementById("ownerModal").classList.remove("hidden")}
 function copyField(id){const el=document.getElementById(id);el.select();el.setSelectionRange(0,999);navigator.clipboard&&navigator.clipboard.writeText(el.value).then(()=>alert("تم النسخ."),()=>alert("حدد النص وانسخه يدويًا."));}
 function makeOwnerToken(){const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";const bytes=new Uint8Array(26);crypto.getRandomValues(bytes);return Array.from(bytes,b=>alphabet[b&31]).join("");}
@@ -341,6 +358,8 @@ async function savePost(e){
  }catch(err){alert("تعذر إرسال المنشور أو رفع الصورة. تحقق من إعدادات تخزين الصور في Supabase. التفاصيل: "+(err.message||"خطأ غير معروف"))}
  finally{submitButton.disabled=false;submitButton.textContent="نشر في هذه النسخة";}
 }
+function getFavorites(){try{return JSON.parse(localStorage.getItem("hajati_favorites")||"[]")}catch(e){return []}}
+function toggleFavorite(id){let fav=getFavorites();if(fav.includes(String(id))){fav=fav.filter(x=>x!==String(id));alert("حُذف الإعلان من المفضلة.")}else{fav.push(String(id));alert("أُضيف الإعلان إلى المفضلة على هذا الجهاز.")}try{localStorage.setItem("hajati_favorites",JSON.stringify(fav))}catch(e){alert("تعذر حفظ المفضلة في المتصفح.")}}
 function contact(id){const p=posts.find(x=>String(x.id)===String(id));if(!p)return;if(!p.phone){alert("لم يضف صاحب الإعلان رقم تواصل.");return}let n=p.phone.replace(/\D/g,"");if(n.startsWith("0"))n="213"+n.slice(1);else if(!n.startsWith("213")&&n.length===9)n="213"+n;const msg=encodeURIComponent("مرحباً، تواصلت معك عبر منصة حاجتي DZ بخصوص: "+p.name);window.open("https://wa.me/"+n+"?text="+msg,"_blank")}
 let adminAccessToken="";
 let adminRows=[];

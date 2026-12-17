@@ -47,6 +47,28 @@ body{background:linear-gradient(180deg,#f1f8f2 0,#fff 380px);font-family:Tahoma,
 @media(max-width:450px){.brand{font-size:22px}.top-actions{gap:5px}.top-actions .btn{font-size:11px;padding:8px}.hero-copy{max-width:100%}.hero:after{display:none}.hero-brandline{font-size:39px}.hero h1{font-size:20px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}}
 </style>
 
+
+<style id="hajati-premium-visual-layer">
+:root{--green:#064b2e;--green2:#078447;--gold:#e9bd4d;--mint:#eaf8ef;--ink:#17271e;--line:#e3ece5;--bg:#f7faf7}
+body{background:#f7faf7;color:var(--ink)}
+.welcome-strip{background:linear-gradient(90deg,#043c25,#08783f 65%,#064b2e);padding-block:9px;font-size:12px;letter-spacing:.1px}
+.top{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);padding-block:14px;border-bottom:1px solid #e5eee7}
+.brand{display:flex;align-items:center;gap:8px;font-size:clamp(24px,3vw,34px);font-weight:900}.brand small{font-size:11px;line-height:1.5}
+.main-nav{position:relative;box-shadow:0 4px 15px #123d3208}.main-nav span{padding:4px 8px;border-radius:8px;cursor:pointer}.main-nav span:first-child{background:#eaf7ef;color:#08783f}
+.hero{min-height:340px;padding:clamp(35px,5vw,68px) clamp(16px,5vw,70px) 32px;background:radial-gradient(circle at 15% 20%,#31a76b55 0 10%,transparent 30%),radial-gradient(circle at 90% 85%,#eac34b33 0 12%,transparent 33%),linear-gradient(115deg,#043b25 0%,#087844 52%,#0b9655 100%);border-bottom:5px solid var(--gold);overflow:hidden}
+.hero:before{content:"🇩🇿";position:absolute;left:clamp(12px,5vw,65px);top:12px;font-size:clamp(85px,15vw,170px);opacity:.18;filter:drop-shadow(0 15px 20px #001d10);transform:rotate(-8deg)}
+.hero:after{content:"ما تحتاجه اليوم…\A تجده في حاجتي";white-space:pre;position:absolute;left:7%;bottom:45px;font-size:clamp(22px,3.2vw,42px);font-weight:900;color:#fff8;line-height:1.3;pointer-events:none}
+.hero-copy{max-width:70%;text-shadow:0 2px 14px #00351d50}.hero-brandline{font-size:clamp(45px,7vw,88px);letter-spacing:-2px}.hero-brandline b{color:#f7d46b;text-shadow:0 4px 18px #0002}.hero h1{font-size:clamp(22px,3vw,36px);background:linear-gradient(90deg,#08783f,#064b2e);box-shadow:0 8px 25px #003d2050;border:1px solid #ffffff25}.hero p{font-weight:700;color:#eafff0}
+.search{position:relative;z-index:2;max-width:1100px;margin-top:28px;border:1px solid #ffffff8a;box-shadow:0 18px 45px #002c183b;padding:10px}.search .field{min-height:52px;background:#fbfdfb}.search .btn{min-width:85px;background:linear-gradient(135deg,#f7d76c,#d8a72e);color:#26351e;font-weight:900}
+.wrap{max-width:1440px;padding-inline:clamp(14px,3.5vw,45px);margin-top:35px}.section-head h2{font-size:clamp(21px,2.4vw,29px)}
+.cats{grid-template-columns:repeat(8,minmax(0,1fr));gap:13px}.cat{min-height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(160deg,#fff,#f8fcf9);border-radius:20px;border:1px solid #e3eee6;box-shadow:0 5px 18px #17432a0d;font-size:14px}.cat span{font-size:34px;margin:0;filter:drop-shadow(0 3px 3px #0001)}.cat:hover,.cat.active{background:linear-gradient(160deg,#e9f8ee,#fff);border-color:#65b287}
+.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{position:relative;padding:12px;background:#fff;border:1px solid #e4eee6;border-radius:21px;box-shadow:0 6px 22px #143a230e;overflow:hidden}.listing-image{height:210px;max-height:210px;width:100%;object-fit:cover;border-radius:15px;background:linear-gradient(135deg,#edf7ef,#d9eadf)}.card h3{font-size:18px;line-height:1.45}.pill{background:#e8f7ed;color:#07643a}.price{font-size:20px;color:#087b43}.card-foot{color:#6b786e;font-size:13px}
+.panel{background:linear-gradient(120deg,#effbe9,#fff 70%);border:1px solid #d9edcf;border-radius:24px;box-shadow:0 8px 28px #17432a0d}.trust-strip{max-width:1300px;margin:20px auto 0;padding:16px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;background:#fff;border:1px solid #e7eee8;border-radius:20px;box-shadow:0 7px 25px #173a2510}.trust-strip div{display:grid;grid-template-columns:42px 1fr;column-gap:8px;align-items:center;padding:5px 10px;border-left:1px solid #e5eee7}.trust-strip div:last-child{border:0}.trust-strip span{grid-row:span 2;font-size:25px;color:#078447}.trust-strip strong{font-size:14px}.trust-strip small{font-size:11px;color:#718078}
+.notice{background:#fff8e6;border-color:#f1dfad}.footer{margin-top:45px;background:linear-gradient(110deg,#043c25,#08783f);padding:35px 16px;border-top:5px solid var(--gold)}
+@media(max-width:900px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.trust-strip{margin-inline:14px;grid-template-columns:repeat(2,1fr)}.trust-strip div:nth-child(2){border:0}}
+@media(max-width:520px){.hero{min-height:290px;padding-top:35px}.hero-copy{max-width:100%}.hero:after{display:none}.hero:before{left:0;top:50px;font-size:85px;opacity:.12}.hero-brandline{font-size:43px}.hero h1{font-size:20px}.search{grid-template-columns:1fr 1fr}.search input{grid-column:1/-1}.search button{grid-column:1/-1}.cats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat{min-height:96px}.cards{grid-template-columns:1fr}.listing-image{height:200px;max-height:200px}.trust-strip{padding:12px;gap:6px}.trust-strip div{padding:5px;border:0}.trust-strip strong{font-size:12px}.trust-strip small{font-size:10px}.main-nav{font-size:11px}}
+</style>
+
 </head>
 <body>
 <div class="welcome-strip"><span>🇩🇿 الجزائر</span><span>مرحباً بكم في حاجتي DZ ✨</span><span>منصة احتياجات كل الجزائر</span></div>
@@ -70,6 +92,12 @@ body{background:linear-gradient(180deg,#f1f8f2 0,#fff 380px);font-family:Tahoma,
    <button class="btn btn-gold" onclick="renderListings()">بحث</button>
   </div>
  </div>
+</section>
+<section class="trust-strip" aria-label="مميزات حاجتي DZ">
+ <div><span>✓</span><strong>إعلانات متنوعة</strong><small>كل احتياجاتك في مكان واحد</small></div>
+ <div><span>⚡</span><strong>نشر سهل وسريع</strong><small>أضف إعلانك في دقائق</small></div>
+ <div><span>📍</span><strong>من كل الجزائر</strong><small>تصفح حسب ولايتك</small></div>
+ <div><span>🔒</span><strong>إدارة آمنة</strong><small>رمز خاص لإدارة إعلانك</small></div>
 </section>
 <main class="wrap">
  <section>

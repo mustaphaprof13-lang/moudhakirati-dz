@@ -195,6 +195,47 @@ body{background:#f4f7f4;color:var(--ink);font-family:"Tahoma","Arial",sans-serif
 @media(max-width:390px){.top-actions .btn{font-size:10px;padding:8px}.brand{font-size:19px}.brand small{font-size:9px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.listing-image{height:115px;max-height:115px}.mobile-share-fab,.mobile-contact-fab{font-size:11px!important;padding:8px 10px!important}}
 </style>
 
+
+<style id="hajati-final-home-layout">
+/* Final homepage refinement: compact first screen, marketplace-first order, no floating overlap */
+.welcome-strip{padding:6px 10px;min-height:30px;font-size:11px}
+.top{padding:12px clamp(14px,4vw,32px);gap:10px}
+.brand{line-height:1.25}
+.main-nav{padding:7px 10px;gap:6px}
+.main-nav button{padding:8px 13px}
+.hero{min-height:0;padding:30px 4% 25px;border-radius:0 0 22px 22px}
+.hero-copy{max-width:100%;text-align:center}
+.hero-brandline{font-size:clamp(38px,6vw,66px);line-height:1.1}
+.hero h1{font-size:clamp(20px,3vw,30px);margin:8px 0;padding:0;background:none;border:0;box-shadow:none}
+.hero p{font-size:15px;margin:0 0 16px}
+.search{margin:0 auto;max-width:1000px}
+.trust-strip{margin:18px auto 0}
+.wrap{margin:22px auto}
+.featured-section{margin-top:22px!important}
+@media(max-width:760px){
+ .welcome-strip{gap:7px;font-size:10px;padding:5px 8px}
+ .top{padding:10px 12px;align-items:center}
+ .brand{font-size:21px}.brand small{font-size:9px}
+ .top-actions{width:auto;gap:5px}.top-actions .btn{font-size:11px;padding:8px 9px}
+ .main-nav{top:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto}
+ .hero{padding:22px 12px 18px;border-radius:0 0 18px 18px}
+ .hero-brandline{font-size:38px}.hero h1{font-size:19px;line-height:1.45}.hero p{font-size:12px;margin-bottom:13px}
+ .search{grid-template-columns:1fr 1fr;gap:7px;padding:8px;border-radius:15px}
+ .search input{grid-column:1/-1}.search button{grid-column:1/-1}
+ .search .field{min-height:43px;padding:9px 10px;font-size:13px}
+ .trust-strip{margin:12px 12px 0;grid-template-columns:1fr 1fr;padding:8px;gap:6px}
+ .trust-strip div{padding:6px 3px}.trust-strip strong{font-size:11px}.trust-strip small{font-size:9px}
+ .wrap{padding:0 12px;margin:17px auto}.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .cat{min-height:74px;padding:8px 4px;font-size:11px}.cat span{font-size:23px}
+ .featured-section{margin-top:20px!important;padding:10px!important}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:8px}.listing-image{height:125px;max-height:125px}
+ /* Move share/contact shortcuts into normal document flow so they never cover ads */
+ .mobile-share-fab,.mobile-contact-fab{position:static!important;display:inline-flex!important;vertical-align:middle;margin:8px 5px 0!important;min-height:40px;padding:9px 12px!important;font-size:12px!important;z-index:auto!important;box-shadow:0 3px 10px #003b2430!important}
+ body{padding-bottom:0!important}
+}
+@media(max-width:390px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.listing-image{height:110px;max-height:110px}.hero-brandline{font-size:35px}.top-actions .btn{font-size:10px;padding:7px}}
+</style>
+
 </head>
 <body>
 <div class="welcome-strip"><span>🇩🇿 الجزائر</span><span>مرحباً بكم في حاجتي DZ ✨</span><span>منصة احتياجات كل الجزائر</span></div>
@@ -225,17 +266,17 @@ body{background:#f4f7f4;color:var(--ink);font-family:"Tahoma","Arial",sans-serif
   </div>
  </div>
 </section>
-<section class="trust-strip" aria-label="مميزات حاجتي DZ">
- <div><span>✓</span><strong>إعلانات متنوعة</strong><small>كل احتياجاتك في مكان واحد</small></div>
- <div><span>⚡</span><strong>نشر سهل وسريع</strong><small>أضف إعلانك في دقائق</small></div>
- <div><span>📍</span><strong>من كل الجزائر</strong><small>تصفح حسب ولايتك</small></div>
- <div><span>🔒</span><strong>إدارة آمنة</strong><small>رمز خاص لإدارة إعلانك</small></div>
-</section>
 <main class="wrap">
  <section>
   <div class="section-head"><h2>تصفح حسب احتياجك</h2><span class="muted">اختر قسماً للبدء</span></div>
   <div class="cats" id="categories"></div>
  </section>
+ <section class="trust-strip" aria-label="مميزات حاجتي DZ">
+ <div><span>✓</span><strong>إعلانات متنوعة</strong><small>كل احتياجاتك في مكان واحد</small></div>
+ <div><span>⚡</span><strong>نشر سهل وسريع</strong><small>أضف إعلانك في دقائق</small></div>
+ <div><span>📍</span><strong>من كل الجزائر</strong><small>تصفح حسب ولايتك</small></div>
+ <div><span>🔒</span><strong>إدارة آمنة</strong><small>رمز خاص لإدارة إعلانك</small></div>
+</section>
  <section class="featured-section" style="margin-top:28px">
   <div class="section-head"><div><h2>إعلانات مميزة</h2><span class="muted">تعرّف على أحدث العروض والطلبات المنشورة</span></div><span class="featured-mark">✦ حاجتي DZ</span></div>
   <div class="cards" id="featuredListings"></div>

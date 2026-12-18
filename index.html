@@ -146,6 +146,55 @@ body{background:#f4f7f4;color:var(--ink);font-family:"Tahoma","Arial",sans-serif
 @media(max-width:390px){.cards{grid-template-columns:1fr}.listing-image{height:190px;max-height:190px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 </style>
+
+<style id="hajati-mobile-layout-overhaul">
+/* Mobile layout overhaul: compact header, clear hero, compact category tiles, no floating-button overlap */
+.welcome-strip{display:flex;justify-content:center;gap:14px;padding:7px 12px;font-size:12px;flex-wrap:wrap}
+.top{position:relative;top:auto;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(14px,4vw,35px);gap:14px}
+.brand{font-size:clamp(22px,3vw,30px)}
+.main-nav{position:sticky;top:0;justify-content:center;flex-wrap:wrap;padding:8px 10px}
+.main-nav button{border-radius:24px;padding:9px 15px}
+.hero{min-height:0;padding:38px clamp(16px,5vw,60px) 28px;border-radius:0 0 25px 25px}
+.hero-copy{max-width:100%;text-align:center}
+.hero-brandline{font-size:clamp(42px,7vw,72px)}
+.hero h1{background:none;box-shadow:none;border:0;padding:0;margin:10px 0;font-size:clamp(21px,3.6vw,34px)}
+.hero p{margin-bottom:18px}
+.search{margin:0 auto;grid-template-columns:minmax(0,2fr) minmax(130px,1fr) minmax(130px,1fr) auto}
+.trust-strip{max-width:1150px;margin:18px auto 0;border-radius:18px;overflow:hidden}
+.wrap{margin:25px auto}
+.cat{transition:transform .18s,box-shadow .18s;border-radius:17px;min-height:105px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.cat:hover{transform:translateY(-3px);box-shadow:0 10px 22px #153d2512}
+.cards{gap:16px}
+.card{border-radius:18px;box-shadow:0 5px 18px #183b2508;overflow:hidden}
+.listing-image{height:190px;max-height:190px;object-fit:cover}
+.mobile-share-fab,.mobile-contact-fab{bottom:10px!important;z-index:9998!important;min-height:42px;padding:9px 12px!important;font-size:12px!important;box-shadow:0 3px 12px #003b2433!important}
+.mobile-share-fab{left:12px!important}
+.mobile-contact-fab{right:12px!important}
+@media(max-width:760px){
+ .welcome-strip{font-size:10px;gap:8px}
+ .top{padding:12px 14px;align-items:center}
+ .brand{font-size:22px}.brand small{font-size:10px}
+ .top-actions{width:auto;display:flex;gap:6px}.top-actions .btn{flex:initial;font-size:11px;padding:9px 10px}
+ .main-nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;top:0;gap:5px}
+ .main-nav button{font-size:12px;white-space:nowrap;padding:9px 13px}
+ .hero{padding:26px 14px 22px;border-radius:0 0 20px 20px}
+ .hero-brandline{font-size:42px}.hero h1{font-size:20px}.hero p{font-size:13px}
+ .search{grid-template-columns:1fr 1fr;padding:8px;gap:7px;border-radius:15px}
+ .search input{grid-column:1/-1}.search button{grid-column:1/-1}
+ .search .field{min-height:45px;padding:10px;font-size:13px}
+ .trust-strip{margin:12px 12px 0;grid-template-columns:1fr 1fr;padding:10px;gap:7px}
+ .trust-strip div{padding:7px 4px}.trust-strip strong{font-size:12px}.trust-strip small{font-size:10px}
+ .wrap{padding:0 12px;margin:20px auto}.section-head h2{font-size:18px}
+ .cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .cat{min-height:82px;padding:10px 5px;font-size:12px;border-radius:14px}.cat span{font-size:25px;margin:0}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .card{padding:9px;border-radius:14px}.listing-image{height:130px;max-height:130px}
+ .card h3{font-size:14px}.card p{font-size:11px}.card-foot{font-size:10px;flex-wrap:wrap}.price{font-size:14px}
+ body{padding-bottom:65px}
+}
+@media(max-width:390px){.top-actions .btn{font-size:10px;padding:8px}.brand{font-size:19px}.brand small{font-size:9px}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.listing-image{height:115px;max-height:115px}.mobile-share-fab,.mobile-contact-fab{font-size:11px!important;padding:8px 10px!important}}
+</style>
+
 </head>
 <body>
 <div class="welcome-strip"><span>🇩🇿 الجزائر</span><span>مرحباً بكم في حاجتي DZ ✨</span><span>منصة احتياجات كل الجزائر</span></div>

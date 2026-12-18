@@ -112,6 +112,12 @@ section{scroll-margin-top:20px}.section-head{margin-bottom:17px}.section-head h2
 @media(max-width:760px){.top{padding:11px 4%}.brand{font-size:22px}.hero{padding:30px 4% 34px}.search{grid-template-columns:1fr;border-radius:14px}.search .btn{width:100%;padding:12px}.cards{gap:12px}.card{border-radius:15px}.section-head{align-items:flex-start;gap:8px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
+
+.featured-section{padding:20px;background:linear-gradient(135deg,#f0f8f2,#fffdf5);border:1px solid #dcebe0;border-radius:24px}
+.featured-mark{background:#e5f4e8;color:#176442;border:1px solid #cde5d3;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.featured-section .card{border-color:#dcebe0;box-shadow:0 8px 24px #1c5b3010}
+.featured-section .pill:before{content:"✦ ";color:#bd9131}
+@media(max-width:520px){.featured-section{padding:12px;border-radius:18px}.featured-section .section-head{align-items:flex-start}.featured-mark{font-size:10px;padding:5px 8px}}
 </style>
 </head>
 <body>
@@ -153,6 +159,10 @@ section{scroll-margin-top:20px}.section-head{margin-bottom:17px}.section-head h2
  <section>
   <div class="section-head"><h2>تصفح حسب احتياجك</h2><span class="muted">اختر قسماً للبدء</span></div>
   <div class="cats" id="categories"></div>
+ </section>
+ <section class="featured-section" style="margin-top:28px">
+  <div class="section-head"><div><h2>إعلانات مميزة</h2><span class="muted">تعرّف على أحدث العروض والطلبات المنشورة</span></div><span class="featured-mark">✦ حاجتي DZ</span></div>
+  <div class="cards" id="featuredListings"></div>
  </section>
  <section style="margin-top:28px">
   <div class="section-head"><h2 id="listingTitle">أحدث الإعلانات والطلبات</h2><span class="muted" id="count"></span></div>
@@ -305,6 +315,9 @@ function renderListings(){
  let arr=posts.filter(p=>(!q||(p.name+" "+p.desc+" "+p.category+" "+p.town).toLowerCase().includes(q))&&(!w||p.wilaya===w)&&(!c||p.category===c));
  arr.sort((a,b)=>sort==="old"?a.date-b.date:b.date-a.date);
  document.getElementById("count").textContent=arr.length+" نتيجة";
+ const featured=[...posts].sort((a,b)=>b.date-a.date).slice(0,4);
+ const featuredBox=document.getElementById("featuredListings");
+ featuredBox.innerHTML=featured.length?featured.map(p=>`<article class="card">${p.image_url?`<img class="listing-image" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:""}<span class="pill">${p.type==="request"?"طلب":"عرض"} · ${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc||"لا توجد تفاصيل إضافية.")}</p><p>📍 ${esc([p.town,p.wilaya].filter(Boolean).join("، ")||"الموقع غير محدد")}</p><div class="card-foot"><span class="price">${p.price?esc(Number(p.price).toLocaleString("ar-DZ"))+" دج":"السعر عند التواصل"}</span><span>${esc(p.owner)}</span></div><div style="display:flex;gap:7px;margin-top:5px"><button class="btn btn-green" style="flex:1" onclick="contact('${String(p.id).replace(/'/g,"\'")}')">تواصل</button><button class="btn btn-outline" onclick="toggleFavorite('${String(p.id).replace(/'/g,"\'")}')" title="إضافة إلى المفضلة">♡ مفضلة</button></div></article>`).join(""):'<div class="empty">ستظهر الإعلانات المميزة هنا عند نشر إعلانات مقبولة.</div>';
  document.getElementById("listingTitle").textContent=activeCat||"أحدث الإعلانات والطلبات";
  document.getElementById("listings").innerHTML=arr.length?arr.map(p=>`<article class="card">${p.image_url?`<img class="listing-image" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:""}<span class="pill">${p.type==="request"?"طلب":"عرض"} · ${esc(p.category)}</span><h3>${esc(p.name)}</h3><p>${esc(p.desc||"لا توجد تفاصيل إضافية.")}</p><p>📍 ${esc([p.town,p.wilaya].filter(Boolean).join("، ")||"الموقع غير محدد")}</p><div class="card-foot"><span class="price">${p.price?esc(Number(p.price).toLocaleString("ar-DZ"))+" دج":"السعر عند التواصل"}</span><span>${esc(p.owner)}</span></div><div style="display:flex;gap:7px;margin-top:5px"><button class="btn btn-green" style="flex:1" onclick="contact('${String(p.id).replace(/'/g,"")}')">تواصل</button><button class="btn btn-outline" onclick="toggleFavorite('${String(p.id).replace(/'/g,"")}')" title="إضافة إلى المفضلة">♡ مفضلة</button></div></article>`).join(""):'<div class="empty">لا توجد إعلانات مقبولة حالياً في هذا القسم. يمكنك نشر طلبك مجاناً.</div>';
 }

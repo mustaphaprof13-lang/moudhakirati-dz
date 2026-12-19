@@ -55,7 +55,10 @@ button{cursor:pointer}
 .hero-sub{margin:2px 0 18px;font-size:clamp(14px,1.8vw,20px);font-weight:900;color:#172b21;text-shadow:0 1px 0 #fff}
 .hero-sub .dot{color:var(--gold);margin:0 6px}
 
-.search{display:grid;grid-template-columns:180px 175px minmax(0,1fr) auto;gap:8px;background:#fff;padding:7px;border-radius:999px;max-width:980px;margin:0 auto;box-shadow:0 12px 28px rgba(0,40,22,0.18);border:2px solid #d5e6dc}
+.search{display:grid;grid-template-columns:150px 150px 150px 150px minmax(0,1fr) auto;gap:8px;background:#fff;padding:7px;border-radius:999px;max-width:1180px;margin:0 auto;box-shadow:0 12px 28px rgba(0,40,22,0.18);border:2px solid #d5e6dc}
+.subcats-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0;padding:8px 12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 10px rgba(22,61,40,0.04)}
+.subcat-chip{border:1px solid #d5e4db;background:#f4f8f5;color:#1b3327;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:800;transition:.15s}
+.subcat-chip:hover,.subcat-chip.active{background:var(--green2);color:#fff;border-color:var(--green2)}
 .field{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-width:0;outline:none;transition:border-color .15s,box-shadow .15s}
 .field:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(8,122,67,0.12)}
 .search .field{border:0;border-left:1px solid #e6ece8;border-radius:0;padding:10px 14px;background:transparent}
@@ -160,6 +163,7 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 @media(max-width:1180px){.market-layout{grid-template-columns:1fr}.promo-side{display:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1180px){.search{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:20px}.search .field{border:1px solid var(--line);border-radius:12px;background:#fff}.search button{grid-column:1/-1}}
 @media(max-width:900px){.search{grid-template-columns:1fr 1fr;border-radius:18px}.search .field{border:1px solid var(--line);border-radius:12px;background:#fff}.search button{grid-column:1/-1}.trust-strip{background:#f7eed0}.trust-brand{color:var(--green)}}
 @media(max-width:700px){.top{justify-content:center;text-align:center;position:static}.main-nav{justify-content:center;font-size:13px}.cats-strip-wrap{margin-top:12px}.cats{grid-template-columns:repeat(3,1fr);gap:8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-media{height:135px}.form-grid,.detail-meta-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.cards{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}}
@@ -223,7 +227,11 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
         <option value="">كل الأقسام</option><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option>
         <option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option>
       </select>
-      <select id="wilaya" class="field" aria-label="الولايات" onchange="renderListings()"><option value="">كل الولايات</option></select>
+      <select id="subKind" class="field" aria-label="الفروع" onchange="syncSubCatFromSelect()">
+        <option value="">كل الفروع</option>
+      </select>
+      <select id="wilaya" class="field" aria-label="الولايات" onchange="onSearchWilayaChange()"><option value="">كل الولايات</option></select>
+      <select id="town" class="field" aria-label="البلديات" onchange="renderListings()"><option value="">كل البلديات</option></select>
       <input id="q" class="field" placeholder="ابحث عن منتج، خدمة أو بلدية..." oninput="renderListings()">
       <button class="btn btn-green" type="button" onclick="renderListings()">🔍 بحث الآن</button>
     </div>
@@ -231,7 +239,7 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
 </section>
 
 <main class="wrap">
-  <section id="categoriesSection" class="cats-strip-wrap"><div class="cats" id="categories"></div></section>
+  <section id="categoriesSection" class="cats-strip-wrap"><div class="cats" id="categories"></div><div class="subcats-bar hidden" id="subCategoriesBar"></div></section>
 
   <section id="latestSection" style="margin-top:24px">
     <div class="section-head">
@@ -316,7 +324,8 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
   <form id="postForm" onsubmit="savePost(event)">
    <div class="form-grid">
     <div><label>نوع المنشور</label><select class="field" id="postType"><option value="offer">أعرض منتجاً أو خدمة</option><option value="request">أبحث عن منتج أو خدمة</option></select></div>
-    <div><label>القسم</label><select class="field" id="postCategory" required><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option><option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option></select></div>
+    <div><label>القسم</label><select class="field" id="postCategory" required onchange="fillPostSubCats(this.value)"><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option><option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option></select></div>
+    <div><label>الفرع (اختياري)</label><select class="field" id="postSubCategory"><option value="">كل الفروع / بدون فرع</option></select></div>
     <div class="full"><label>العنوان</label><input class="field" id="postName" required maxlength="80" placeholder="مثلاً: كهربائي منازل أو أبحث عن حاسوب"></div>
     <div class="full"><label>التفاصيل</label><textarea class="field" id="postDesc" rows="3" maxlength="600" placeholder="اكتب التفاصيل المهمة بوضوح"></textarea></div>
     <div class="full">
@@ -326,7 +335,11 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
      <img id="postImagePreview" class="image-preview" alt="معاينة الصورة قبل النشر">
     </div>
     <div><label>الولاية</label><select class="field" id="postWilaya" required></select></div>
-    <div><label>البلدية</label><input class="field" id="postTown" placeholder="اسم البلدية"></div>
+    <div>
+ <label>البلدية</label>
+ <select class="field" id="postTown" onchange="toggleCustomTownInput('postTown','postTownCustom')"><option value="">اختر البلدية (اختياري)</option></select>
+ <input class="field hidden" id="postTownCustom" style="margin-top:6px" placeholder="اكتب اسم البلدية يدوياً">
+</div>
     <div><label>السعر (اختياري بالدينار)</label><input class="field" id="postPrice" type="number" min="0" placeholder="اتركه فارغاً إن لم ينطبق"></div>
     <div><label>رقم واتساب أو الهاتف</label><input class="field" id="postPhone" inputmode="tel" placeholder="مثال: 0550123456"></div>
     <div class="full"><label>اسم صاحب الإعلان</label><input class="field" id="postOwner" required maxlength="50" placeholder="الاسم أو اسم النشاط"></div>
@@ -352,11 +365,16 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
    <hr><h3>تعديل بيانات الإعلان</h3>
    <div class="form-grid">
     <div><label>نوع المنشور</label><select class="field" id="editPostType"><option value="offer">عرض</option><option value="request">طلب</option></select></div>
-    <div><label>القسم</label><select class="field" id="editCategory"><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option><option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option></select></div>
+    <div><label>القسم</label><select class="field" id="editCategory" onchange="fillEditSubCats(this.value)"><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option><option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option></select></div>
+    <div><label>الفرع (اختياري)</label><select class="field" id="editSubCategory"><option value="">كل الفروع / بدون فرع</option></select></div>
     <div class="full"><label>العنوان</label><input class="field" id="editTitle" maxlength="80"></div>
     <div class="full"><label>التفاصيل</label><textarea class="field" id="editDesc" rows="3" maxlength="600"></textarea></div>
     <div><label>الولاية</label><select class="field" id="editWilaya"></select></div>
-    <div><label>البلدية</label><input class="field" id="editTown"></div>
+    <div>
+ <label>البلدية</label>
+ <select class="field" id="editTown" onchange="toggleCustomTownInput('editTown','editTownCustom')"><option value="">اختر البلدية (اختياري)</option></select>
+ <input class="field hidden" id="editTownCustom" style="margin-top:6px" placeholder="اكتب اسم البلدية يدوياً">
+</div>
     <div><label>السعر بالدينار</label><input class="field" id="editPrice" type="number" min="0"></div>
     <div><label>الهاتف</label><input class="field" id="editPhone" inputmode="tel"></div>
     <div class="full"><label>اسم صاحب الإعلان</label><input class="field" id="editOwner" maxlength="50"></div>
@@ -434,16 +452,84 @@ const TABLE="listings";
 const REPORTS_TABLE="reports";
 const IMAGE_BUCKET="listing-images";
 const wilayas=["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
+const communesByWilaya={
+ "تلمسان":["تلمسان","المنصورة","شتوان","سبدو","الغزوات","ندرومة","مرسى بن مهيدي","هنين","الرمشي","مغنية","بني سنوس","باب العسة","أولاد ميمون","صبرة","الحناية"],
+ "الجزائر":["الجزائر الوسطى","باب الوادي","حسين داي","القبة","الحراش","براقي","الدار البيضاء","باب الزوار","بئر مراد رايس","بئر التوتة","الشراقة","زرالدة","درارية","بوزريعة","بن عكنون"],
+ "وهران":["وهران","السانية","بئر الجير","إيسانيا","عين الترك","أرزيو","بطيوة","قديل","وادي تليلات","الكرمة"],
+ "قسنطينة":["قسنطينة","الخروب","عين عبيد","زيغود يوسف","حامة بوزيان","ديدوش مراد","ابن زياد"],
+ "سطيف":["سطيف","العلمة","عين ولمان","بوقاعة","عين أرنات","صالح باي","قجال"],
+ "عنابة":["عنابة","البوني","الحجار","برحال","سيدي عمار","العلمة"],
+ "بجاية":["بجاية","أقبو","سيدي عيش","تازمالت","أميزور","خراطة"],
+ "تيزي وزو":["تيزي وزو","عزازقة","ذراع الميزان","الأربعاء ناث إيراثن","تيقزيرت","بوغني"],
+ "البليدة":["البليدة","بوفاريك","الأربعاء","مفتاح","العفرون","موزاية","بني تامو"],
+ "باتنة":["باتنة","بريكة","أريس","مروانة","عين التوتة","نقاوس"],
+ "بسكرة":["بسكرة","طولقة","سيدي عقبة","أولاد جلال","زريبة الوادي"],
+ "ورقلة":["ورقلة","حاسي مسعود","الرويسات","تقرت","تماسين"],
+ "غرداية":["غرداية","متليلي","العطف","المنيعة","بريان"],
+ "مستغانم":["مستغانم","سيدي علي","ماسرى","حاسي ماماش","عين تادلس"],
+ "الشلف":["الشلف","تنس","أبو الحسن","وادي الفضة","الكريمية"],
+ "معسكر":["معسكر","سيق","المحمدية","تيغنيف","غريس"],
+ "سيدي بلعباس":["سيدي بلعباس","تلاغ","بن باديس","سفيزف","مرحوم"],
+ "تيارت":["تيارت","قصر الشلالة","السوقر","مهدية","فرندة"],
+ "الجلفة":["الجلفة","مسعد","عين وسارة","حاسي بحبح","دار الشيوخ"],
+ "بشار":["بشار","القنادسة","العبادلة","بني ونيف","لحمر"],
+ "أدرار":["أدرار","رقان","أولف","تيميمون","أوقروت"],
+ "تمنراست":["تمنراست","عين صالح","تازروك","إينغر"],
+ "تبسة":["تبسة","العقلة","بئر العاتر","الشريعة","الونزة"],
+ "سكيكدة":["سكيكدة","عزابة","القل","تمالوس","الحروش"],
+ "جيجل":["جيجل","الطاهير","الميلية","زيامة منصورية"],
+ "برج بوعريريج":["برج بوعريريج","رأس الوادي","المنصورة","مجانة"],
+ "بومرداس":["بومرداس","الثنية","برج منايل","دلس","خميس الخشنة"],
+ "الطارف":["الطارف","القالة","بن مهيدي","الذرعان"],
+ "ميلة":["ميلة","شلغوم العيد","فرجيوة","تاجنانت"],
+ "عين الدفلى":["عين الدفلى","خميس مليانة","العطاف","مليانة"],
+ "عين تموشنت":["عين تموشنت","بني صاف","حمام بوحجر","العامرية"],
+ "غليزان":["غليزان","وادي رهيو","مازونة","يلل"],
+ "أم البواقي":["أم البواقي","عين البيضاء","عين مليلة","مسكيانة"],
+ "خنشلة":["خنشلة","قايس","الحامة","ششار"],
+ "سوق أهراس":["سوق أهراس","سدراتة","مداوروش","تاورة"],
+ "تيبازة":["تيبازة","القليعة","شرشال","حجوط","فوكة"],
+ "المدية":["المدية","البرواقية","قصر البخاري","بني سليمان"],
+ "البويرة":["البويرة","الأخضرية","سور الغزلان","عين بسام"],
+ "المسيلة":["المسيلة","بوسعادة","سيدي عيسى","مقرة"],
+ "سعيدة":["سعيدة","يوب","الحساسنة","عين السلطان"],
+ "قالمة":["قالمة","وادي الزناتي","بوشقوف","هيليوبوليس"],
+ "تندوف":["تندوف","أم العسل"],
+ "تيسمسيلت":["تيسمسيلت","ثنية الحد","برج بونعامة"],
+ "الوادي":["الوادي","المغير","جامعة","الرباح"],
+ "البيض":["البيض","الأبيض سيدي الشيخ","بريزينة","بوقطب"],
+ "إليزي":["إليزي","إن أمناس","جانت"],
+ "تيميمون":["تيميمون","أوقروت","تينركوك","شروين","تسابيت"],
+ "برج باجي مختار":["برج باجي مختار","تيمياوين"],
+ "أولاد جلال":["أولاد جلال","سيدي خالد","الدوسن","الشعيبية"],
+ "بني عباس":["بني عباس","الواتة","إقلي","كرزاز","تامترت"],
+ "عين صالح":["عين صالح","فقارة الزوى","إن غار"],
+ "عين قزام":["عين قزام","تين زواتين"],
+ "تقرت":["تقرت","تماسين","المقارين","الطيبات","الحجيرة"],
+ "جانت":["جانت","برج الحواس"],
+ "المغير":["المغير","جامعة","سيدي خليل","أم الطيور"],
+ "المنيعة":["المنيعة","حاسي القارة","المنصورة"]
+};
 const cats=[["🛒","كل الأقسام"],["🛍️","منتجات"],["🧰","خدمات"],["💼","عمل وفرص"],["📚","تعليم وتكوين"],["🏠","سكن وعقار"],["🚗","نقل"],["🤝","مساعدة واحتياجات اجتماعية"]];
+const subCats={
+ "منتجات":["هواتف وإلكترونيات","ملابس وأحذية","أثاث ومفروشات","أجهزة كهرومنزلية","قطع غيار"],
+ "خدمات":["كهرباء وسباكة","تصليح وصيانة","تنظيف","توصيل ونقل أغراض","تصميم وإعلام آلي"],
+ "عمل وفرص":["وظائف بدوام كامل","عمل حر","تربص وتكوين مهني"],
+ "تعليم وتكوين":["دروس خصوصية","لغات","دورات تقنية"],
+ "سكن وعقار":["كراء شقق/منازل","بيع عقارات","أراضي","محلات تجارية"],
+ "نقل":["كراء سيارات","نقل مسافرين","نقل بضائع"],
+ "مساعدة واحتياجات اجتماعية":["تبرعات","مبادرات","نداءات مساعدة"],
+ "أخرى":["متفرقات"]
+};
 
-let posts=[],favorites=JSON.parse(localStorage.getItem("hajati_favs")||"[]"),activeCat="",showFavsOnly=false,connectionReady=false,optimizedImageFile=null,selectedImagePreviewUrl="",currentReportListing=null;
+let posts=[],favorites=JSON.parse(localStorage.getItem("hajati_favs")||"[]"),activeCat="",activeSubCat="",showFavsOnly=false,connectionReady=false,optimizedImageFile=null,selectedImagePreviewUrl="",currentReportListing=null;
 
 function headers(extra={}){return {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,...extra}}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove("show"),2600)}
 function timeAgo(ts){if(!ts||isNaN(ts))return "";const s=Math.floor((Date.now()-ts)/1000);if(s<60)return "الآن";const m=Math.floor(s/60);if(m<60)return `منذ ${m} د`;const h=Math.floor(m/60);if(h<24)return `منذ ${h} س`;const d=Math.floor(h/24);if(d<30)return `منذ ${d} يوم`;return new Date(ts).toLocaleDateString("ar-DZ")}
 function setNotice(msg,isError=false){const n=document.getElementById("connectionNotice");if(n){n.textContent=msg;n.style.background=isError?"#fff0ef":"#fff8e7";n.style.color=isError?"#8b2924":"#59471f"}}
-function mapRow(r){return {id:r.id,type:r.post_type||"offer",category:r.category,name:r.title,desc:r.description||"",wilaya:r.wilaya||"",town:r.town||"",price:r.price||"",phone:r.phone||"",owner:r.owner_name||"",image_url:r.image_url||"",is_verified:!!r.is_verified,seller_type:r.seller_type||"individual",views_count:Number(r.views_count||0),contact_clicks:Number(r.contact_clicks||0),date:new Date(r.created_at).getTime(),status:r.status}}
+function mapRow(r){return {id:r.id,type:r.post_type||"offer",category:r.category,subcategory:r.subcategory||"",name:r.title,desc:r.description||"",wilaya:r.wilaya||"",town:r.town||"",price:r.price||"",phone:r.phone||"",owner:r.owner_name||"",image_url:r.image_url||"",is_verified:!!r.is_verified,seller_type:r.seller_type||"individual",views_count:Number(r.views_count||0),contact_clicks:Number(r.contact_clicks||0),date:new Date(r.created_at).getTime(),status:r.status}}
 
 async function trackEvent(id,ev){
  try{await fetch(`${SUPABASE_URL}/rest/v1/rpc/hajati_track_event`,{method:"POST",headers:headers({"Content-Type":"application/json"}),body:JSON.stringify({p_id:id,p_event:ev})});}catch(_){}
@@ -466,12 +552,79 @@ async function loadListings(){
   document.getElementById("count").textContent="—";
  }
 }
-function fillWilayas(){const opts='<option value="">كل الولايات</option>'+wilayas.map(w=>`<option>${w}</option>`).join("");document.getElementById("wilaya").innerHTML=opts;document.getElementById("postWilaya").innerHTML='<option value="">اختر الولاية</option>'+wilayas.map(w=>`<option>${w}</option>`).join("")}
+function getCommunes(w){return communesByWilaya[w]||[]}
+function toggleCustomTownInput(selectId,customId,preset=""){
+ const sel=document.getElementById(selectId),inp=document.getElementById(customId);
+ if(!sel||!inp)return;
+ const isOther=sel.value==="__other__";
+ inp.classList.toggle("hidden",!isOther);
+ if(isOther){if(preset)inp.value=preset;inp.focus()}else{inp.value=""}
+}
+function getTownValue(selectId,customId){
+ const sel=document.getElementById(selectId),inp=document.getElementById(customId);
+ if(!sel)return null;
+ if(sel.value==="__other__")return (inp&&inp.value.trim())||null;
+ return sel.value.trim()||null;
+}
+function fillCommuneSelect(selectId,wilaya,placeholder,selected=""){
+ const sel=document.getElementById(selectId);if(!sel)return;
+ const list=getCommunes(wilaya);
+ const allowOther=selectId==="postTown"||selectId==="editTown";
+ sel.innerHTML=`<option value="">${placeholder}</option>`+list.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("")+(allowOther?'<option value="__other__">بلدية أخرى (كتابة يدوية)</option>':"");
+ const customId=selectId==="postTown"?"postTownCustom":(selectId==="editTown"?"editTownCustom":"");
+ if(selected&&!list.includes(selected)&&allowOther){
+  sel.value="__other__";
+  toggleCustomTownInput(selectId,customId,selected);
+ }else{
+  sel.value=selected||"";
+  if(customId)toggleCustomTownInput(selectId,customId,"");
+ }
+}
+function onSearchWilayaChange(){
+ const w=document.getElementById("wilaya").value;
+ fillCommuneSelect("town",w,"كل البلديات","");
+ renderListings();
+}
+function fillWilayas(){
+ const opts='<option value="">كل الولايات</option>'+wilayas.map(w=>`<option>${w}</option>`).join("");
+ document.getElementById("wilaya").innerHTML=opts;
+ document.getElementById("postWilaya").innerHTML='<option value="">اختر الولاية</option>'+wilayas.map(w=>`<option>${w}</option>`).join("");
+ document.getElementById("postWilaya").addEventListener("change",e=>fillCommuneSelect("postTown",e.target.value,"اختر البلدية (اختياري)",""));
+}
 function renderCats(){document.getElementById("categories").innerHTML=cats.map(([icon,name])=>{const isAll=name==="كل الأقسام";const isActive=(isAll&&!activeCat)||activeCat===name;return `<button class="cat ${isActive?'active':''}" onclick="selectCat('${isAll?'':name}')"><span>${icon}</span>${name}</button>`}).join("")}
-function selectCat(c){activeCat=c;document.getElementById("kind").value=c;renderCats();renderListings()}
-function syncCatFromSelect(){activeCat=document.getElementById("kind").value;renderCats();renderListings()}
+function fillSubKindSelect(cat,selected=""){
+ const sel=document.getElementById("subKind");
+ const list=subCats[cat]||[];
+ sel.innerHTML='<option value="">كل الفروع</option>'+list.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
+ sel.value=list.includes(selected)?selected:"";
+}
+function renderSubCatsBar(){
+ const bar=document.getElementById("subCategoriesBar");
+ const list=subCats[activeCat]||[];
+ if(!activeCat||!list.length){bar.classList.add("hidden");bar.innerHTML="";return}
+ bar.classList.remove("hidden");
+ bar.innerHTML=`<span class="muted" style="font-weight:800">فروع ${esc(activeCat)}:</span>`+
+  `<button class="subcat-chip ${!activeSubCat?'active':''}" type="button" onclick="selectSubCat('')">الكل</button>`+
+  list.map(s=>`<button class="subcat-chip ${activeSubCat===s?'active':''}" type="button" onclick="selectSubCat('${esc(s).replace(/'/g,"")}')">${esc(s)}</button>`).join("");
+}
+function selectCat(c){activeCat=c;activeSubCat="";document.getElementById("kind").value=c;fillSubKindSelect(c,"");renderCats();renderSubCatsBar();renderListings()}
+function syncCatFromSelect(){activeCat=document.getElementById("kind").value;activeSubCat="";fillSubKindSelect(activeCat,"");renderCats();renderSubCatsBar();renderListings()}
+function selectSubCat(s){activeSubCat=s;document.getElementById("subKind").value=s;renderSubCatsBar();renderListings()}
+function syncSubCatFromSelect(){activeSubCat=document.getElementById("subKind").value;renderSubCatsBar();renderListings()}
+function fillPostSubCats(cat,selected=""){
+ const sel=document.getElementById("postSubCategory");if(!sel)return;
+ const list=subCats[cat]||[];
+ sel.innerHTML='<option value="">كل الفروع / بدون فرع</option>'+list.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
+ sel.value=list.includes(selected)?selected:"";
+}
+function fillEditSubCats(cat,selected=""){
+ const sel=document.getElementById("editSubCategory");if(!sel)return;
+ const list=subCats[cat]||[];
+ sel.innerHTML='<option value="">كل الفروع / بدون فرع</option>'+list.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
+ sel.value=list.includes(selected)?selected:"";
+}
 function toggleFavFilter(){showFavsOnly=!showFavsOnly;document.getElementById("favFilterBtn").classList.toggle("active",showFavsOnly);renderListings()}
-function clearFilters(){activeCat="";showFavsOnly=false;document.getElementById("favFilterBtn").classList.remove("active");["q","wilaya","kind","filterType","minPrice","maxPrice"].forEach(id=>document.getElementById(id).value="");document.getElementById("withImageOnly").checked=false;document.getElementById("verifiedOnly").checked=false;document.getElementById("sort").value="new";renderCats();renderListings()}
+function clearFilters(){activeCat="";activeSubCat="";showFavsOnly=false;document.getElementById("favFilterBtn").classList.remove("active");["q","wilaya","town","kind","subKind","filterType","minPrice","maxPrice"].forEach(id=>document.getElementById(id).value="");fillCommuneSelect("town","","كل البلديات","");fillSubKindSelect("","");document.getElementById("withImageOnly").checked=false;document.getElementById("verifiedOnly").checked=false;document.getElementById("sort").value="new";renderCats();renderSubCatsBar();renderListings()}
 function toggleFav(id,e){if(e)e.stopPropagation();const k=String(id);if(favorites.includes(k)){favorites=favorites.filter(x=>x!==k);showToast("أُزيل من المفضلة")}else{favorites.push(k);showToast("أُضيف إلى المفضلة")}localStorage.setItem("hajati_favs",JSON.stringify(favorites));renderListings()}
 
 function renderListings(){
@@ -481,8 +634,9 @@ function renderListings(){
  const imgOnly=document.getElementById("withImageOnly").checked,verOnly=document.getElementById("verifiedOnly").checked,sort=document.getElementById("sort").value;
  let arr=posts.filter(p=>{
   if(showFavsOnly&&!favorites.includes(String(p.id)))return false;
-  if(q&&!(p.name+" "+p.desc+" "+p.category+" "+p.town+" "+p.wilaya).toLowerCase().includes(q))return false;
-  if(w&&p.wilaya!==w)return false;if(c&&p.category!==c)return false;if(t&&p.type!==t)return false;
+  if(q&&!(p.name+" "+p.desc+" "+p.category+" "+(p.subcategory||"")+" "+p.town+" "+p.wilaya).toLowerCase().includes(q))return false;
+  const tn=document.getElementById("town").value;
+  if(w&&p.wilaya!==w)return false;if(tn&&p.town!==tn)return false;if(c&&p.category!==c)return false;if(activeSubCat&&p.subcategory!==activeSubCat)return false;if(t&&p.type!==t)return false;
   if(imgOnly&&!p.image_url)return false;if(verOnly&&!p.is_verified)return false;
   const numP=Number(p.price||0);
   if(!isNaN(minP)&&(!p.price||numP<minP))return false;
@@ -491,7 +645,7 @@ function renderListings(){
  });
  arr.sort((a,b)=>sort==="old"?a.date-b.date:sort==="price_asc"?(Number(a.price)||9e15)-(Number(b.price)||9e15):sort==="price_desc"?(Number(b.price)||-1)-(Number(a.price)||-1):b.date-a.date);
  document.getElementById("count").textContent=arr.length+" نتيجة";
- document.getElementById("listingTitle").textContent=showFavsOnly?"إعلاناتي المفضلة":(activeCat||"أحدث الإعلانات والطلبات");
+ document.getElementById("listingTitle").textContent=showFavsOnly?"إعلاناتي المفضلة":(activeCat?(activeSubCat?`${activeCat} · ${activeSubCat}`:activeCat):"أحدث الإعلانات والطلبات");
  document.getElementById("listings").innerHTML=arr.length?arr.map(p=>{
   const isReq=p.type==="request",isFav=favorites.includes(String(p.id)),safeId=String(p.id).replace(/'/g,"");
   return `<article class="card">
@@ -528,7 +682,7 @@ function openDetail(id){
   <div class="detail-price">${p.price?esc(Number(p.price).toLocaleString("ar-DZ"))+" دج":"السعر عند التواصل"}</div>
   <p style="white-space:pre-wrap;color:#273830;margin:8px 0">${esc(p.desc||"لا توجد تفاصيل إضافية.")}</p>
   <div class="detail-meta-grid">
-   <div class="detail-meta-box"><strong>القسم:</strong> ${esc(p.category||"—")}</div>
+   <div class="detail-meta-box"><strong>القسم:</strong> ${esc([p.category,p.subcategory].filter(Boolean).join(" · ")||"—")}</div>
    <div class="detail-meta-box"><strong>الموقع:</strong> ${esc([p.town,p.wilaya].filter(Boolean).join("، ")||"غير محدد")}</div>
    <div class="detail-meta-box"><strong>صاحب الإعلان:</strong> ${esc(p.owner||"—")}</div>
    <div class="detail-meta-box"><strong>التواصل:</strong> ${p.phone?esc(p.phone):"غير مضاف"}</div>
@@ -610,7 +764,7 @@ async function submitHelp(e){
 function openOwnerModal(){document.getElementById("ownerModal").classList.remove("hidden")}
 function copyField(id){const el=document.getElementById(id);el.select();el.setSelectionRange(0,999);navigator.clipboard&&navigator.clipboard.writeText(el.value).then(()=>showToast("تم النسخ"),()=>showToast("انسخ يدوياً"))}
 function makeOwnerToken(){const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";const bytes=new Uint8Array(26);crypto.getRandomValues(bytes);return Array.from(bytes,b=>alphabet[b&31]).join("")}
-function ownerPayload(){return {post_type:document.getElementById("editPostType").value,category:document.getElementById("editCategory").value,title:document.getElementById("editTitle").value.trim(),description:document.getElementById("editDesc").value.trim()||null,wilaya:document.getElementById("editWilaya").value,town:document.getElementById("editTown").value.trim()||null,price:document.getElementById("editPrice").value||null,phone:document.getElementById("editPhone").value.trim()||null,owner_name:document.getElementById("editOwner").value.trim()}}
+function ownerPayload(){return {post_type:document.getElementById("editPostType").value,category:document.getElementById("editCategory").value,subcategory:document.getElementById("editSubCategory").value||null,title:document.getElementById("editTitle").value.trim(),description:document.getElementById("editDesc").value.trim()||null,wilaya:document.getElementById("editWilaya").value,town:getTownValue("editTown","editTownCustom"),price:document.getElementById("editPrice").value||null,phone:document.getElementById("editPhone").value.trim()||null,owner_name:document.getElementById("editOwner").value.trim()}}
 async function ownerLoad(){
  const id=document.getElementById("ownerListingId").value.trim(),token=document.getElementById("ownerToken").value.trim(),msg=document.getElementById("ownerMessage");
  msg.textContent="جارٍ التحقق من رمز الملكية...";
@@ -623,6 +777,8 @@ async function ownerLoad(){
    const map={editPostType:"post_type",editCategory:"category",editTitle:"title",editDesc:"description",editWilaya:"wilaya",editTown:"town",editPrice:"price",editPhone:"phone",editOwner:"owner_name"};
    document.getElementById(k).value=row[map[k]]||"";
   });
+  fillCommuneSelect("editTown",row.wilaya||"","اختر البلدية (اختياري)",row.town||"");
+  fillEditSubCats(row.category||"",row.subcategory||"");
   document.getElementById("ownerEditArea").classList.remove("hidden");msg.textContent="تم التحقق من الملكية.";
  }catch(e){msg.textContent="تعذر استرجاع الإعلان: "+(e.message||"خطأ")}
 }
@@ -646,8 +802,11 @@ async function compressImage(file,maxDim=1280,quality=0.82){
   img.onerror=()=>{URL.revokeObjectURL(url);resolve(file)};img.src=url;
  });
 }
-function openPost(type){document.getElementById("postType").value=type;document.getElementById("postTitle").textContent=type==="request"?"أضف طلباً":"أضف إعلاناً";document.getElementById("postModal").classList.remove("hidden")}
-function closeModal(id){document.getElementById(id).classList.add("hidden")}
+function openPost(type){document.getElementById("postType").value=type;document.getElementById("postTitle").textContent=type==="request"?"أضف طلباً":"أضف إعلاناً";fillPostSubCats(document.getElementById("postCategory").value,"");document.getElementById("postModal").classList.remove("hidden")}
+function closeModal(id){
+ document.getElementById(id).classList.add("hidden");
+ if(id==="postModal"&&selectedImagePreviewUrl){URL.revokeObjectURL(selectedImagePreviewUrl);selectedImagePreviewUrl="";}
+}
 
 document.getElementById("postImage").addEventListener("change",async function(){
  const file=this.files&&this.files[0],preview=document.getElementById("postImagePreview"),help=document.getElementById("imageOptHelp");
@@ -669,7 +828,7 @@ async function uploadListingImage(file){
 
 async function savePost(e){
  e.preventDefault();if(!connectionReady){alert("الاتصال بقاعدة البيانات غير متاح حالياً.");return}
- const payload={post_type:document.getElementById("postType").value,category:document.getElementById("postCategory").value,title:document.getElementById("postName").value.trim(),description:document.getElementById("postDesc").value.trim()||null,wilaya:document.getElementById("postWilaya").value,town:document.getElementById("postTown").value.trim()||null,price:document.getElementById("postPrice").value||null,phone:document.getElementById("postPhone").value.trim()||null,owner_name:document.getElementById("postOwner").value.trim(),status:"pending"};
+ const payload={post_type:document.getElementById("postType").value,category:document.getElementById("postCategory").value,subcategory:document.getElementById("postSubCategory").value||null,title:document.getElementById("postName").value.trim(),description:document.getElementById("postDesc").value.trim()||null,wilaya:document.getElementById("postWilaya").value,town:getTownValue("postTown","postTownCustom"),price:document.getElementById("postPrice").value||null,phone:document.getElementById("postPhone").value.trim()||null,owner_name:document.getElementById("postOwner").value.trim(),status:"pending"};
  const imageFile=optimizedImageFile||document.getElementById("postImage").files[0]||null,btn=e.target.querySelector('button[type="submit"]');
  try{
   btn.disabled=true;btn.textContent="جارٍ الإرسال...";if(imageFile)payload.image_url=await uploadListingImage(imageFile);
@@ -694,11 +853,11 @@ function contact(id){
  if(!p.phone){showToast("لم يضف صاحب الإعلان رقم تواصل");return}
  trackEvent(p.id,"contact");
  let n=formatDzPhone(p.phone);
- window.open("https://wa.me/"+n+"?text="+encodeURIComponent("مرحباً، تواصلت معك عبر منصة حاجتي DZ بخصوص: "+p.name),"_blank");
+ window.open("https://wa.me/"+n+"?text="+encodeURIComponent("مرحباً، تواصلت معك عبر منصة حاجتي DZ بخصوص: "+p.name),"_blank","noopener,noreferrer");
 }
 
-fillWilayas();const ew=document.getElementById("editWilaya");if(ew)ew.innerHTML=document.getElementById("postWilaya").innerHTML;
-renderCats();document.getElementById("year").textContent=new Date().getFullYear();
+fillWilayas();const ew=document.getElementById("editWilaya");if(ew){ew.innerHTML=document.getElementById("postWilaya").innerHTML;ew.addEventListener("change",e=>fillCommuneSelect("editTown",e.target.value,"اختر البلدية (اختياري)",""));}
+renderCats();renderSubCatsBar();fillPostSubCats(document.getElementById("postCategory").value,"");document.getElementById("year").textContent=new Date().getFullYear();
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-back:not(.hidden)").forEach(m=>m.classList.add("hidden"))});
 loadListings();
 </script>

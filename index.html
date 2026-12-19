@@ -325,9 +325,9 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
    <div class="form-grid">
     <div><label>نوع المنشور</label><select class="field" id="postType"><option value="offer">أعرض منتجاً أو خدمة</option><option value="request">أبحث عن منتج أو خدمة</option></select></div>
     <div><label>القسم</label><select class="field" id="postCategory" required onchange="fillPostSubCats(this.value)"><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option><option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option></select></div>
-    <div><label>الفرع (اختياري)</label><select class="field" id="postSubCategory"><option value="">كل الفروع / بدون فرع</option></select></div>
+    <div><label>الفرع</label><select class="field" id="postSubCategory" required><option value="">اختر الفرع</option></select></div>
     <div class="full"><label>العنوان</label><input class="field" id="postName" required maxlength="80" placeholder="مثلاً: كهربائي منازل أو أبحث عن حاسوب"></div>
-    <div class="full"><label>التفاصيل</label><textarea class="field" id="postDesc" rows="3" maxlength="600" placeholder="اكتب التفاصيل المهمة بوضوح"></textarea></div>
+    <div class="full"><label>التفاصيل</label><textarea class="field" id="postDesc" rows="3" maxlength="600" required placeholder="اكتب التفاصيل المهمة بوضوح"></textarea></div>
     <div class="full">
      <label>صورة المنتج أو الخدمة (اختياري)</label>
      <input class="field" id="postImage" type="file" accept="image/jpeg,image/png,image/webp">
@@ -337,11 +337,11 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
     <div><label>الولاية</label><select class="field" id="postWilaya" required></select></div>
     <div>
  <label>البلدية</label>
- <select class="field" id="postTown" onchange="toggleCustomTownInput('postTown','postTownCustom')"><option value="">اختر البلدية (اختياري)</option></select>
+ <select class="field" id="postTown" required onchange="toggleCustomTownInput('postTown','postTownCustom')"><option value="">اختر البلدية</option></select>
  <input class="field hidden" id="postTownCustom" style="margin-top:6px" placeholder="اكتب اسم البلدية يدوياً">
 </div>
-    <div><label>السعر (اختياري بالدينار)</label><input class="field" id="postPrice" type="number" min="0" placeholder="اتركه فارغاً إن لم ينطبق"></div>
-    <div><label>رقم واتساب أو الهاتف</label><input class="field" id="postPhone" inputmode="tel" placeholder="مثال: 0550123456"></div>
+    <div><label>السعر (بالدينار)</label><input class="field" id="postPrice" type="number" min="0" required placeholder="مثال: 2500"></div>
+    <div><label>رقم واتساب أو الهاتف</label><input class="field" id="postPhone" inputmode="tel" required placeholder="مثال: 0550123456"></div>
     <div class="full"><label>اسم صاحب الإعلان</label><input class="field" id="postOwner" required maxlength="50" placeholder="الاسم أو اسم النشاط"></div>
    </div>
    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-green" type="submit">نشر الإعلان للمراجعة</button><button class="btn btn-outline" type="button" onclick="closeModal('postModal')">إلغاء</button></div>
@@ -558,6 +558,7 @@ function toggleCustomTownInput(selectId,customId,preset=""){
  if(!sel||!inp)return;
  const isOther=sel.value==="__other__";
  inp.classList.toggle("hidden",!isOther);
+ if(selectId==="postTown")inp.required=isOther;
  if(isOther){if(preset)inp.value=preset;inp.focus()}else{inp.value=""}
 }
 function getTownValue(selectId,customId){
@@ -614,13 +615,13 @@ function syncSubCatFromSelect(){activeSubCat=document.getElementById("subKind").
 function fillPostSubCats(cat,selected=""){
  const sel=document.getElementById("postSubCategory");if(!sel)return;
  const list=subCats[cat]||[];
- sel.innerHTML='<option value="">كل الفروع / بدون فرع</option>'+list.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
+ sel.innerHTML='<option value="">اختر الفرع</option>'+list.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
  sel.value=list.includes(selected)?selected:"";
 }
 function fillEditSubCats(cat,selected=""){
  const sel=document.getElementById("editSubCategory");if(!sel)return;
  const list=subCats[cat]||[];
- sel.innerHTML='<option value="">كل الفروع / بدون فرع</option>'+list.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
+ sel.innerHTML='<option value="">اختر الفرع</option>'+list.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join("");
  sel.value=list.includes(selected)?selected:"";
 }
 function toggleFavFilter(){showFavsOnly=!showFavsOnly;document.getElementById("favFilterBtn").classList.toggle("active",showFavsOnly);renderListings()}
@@ -828,7 +829,18 @@ async function uploadListingImage(file){
 
 async function savePost(e){
  e.preventDefault();if(!connectionReady){alert("الاتصال بقاعدة البيانات غير متاح حالياً.");return}
- const payload={post_type:document.getElementById("postType").value,category:document.getElementById("postCategory").value,subcategory:document.getElementById("postSubCategory").value||null,title:document.getElementById("postName").value.trim(),description:document.getElementById("postDesc").value.trim()||null,wilaya:document.getElementById("postWilaya").value,town:getTownValue("postTown","postTownCustom"),price:document.getElementById("postPrice").value||null,phone:document.getElementById("postPhone").value.trim()||null,owner_name:document.getElementById("postOwner").value.trim(),status:"pending"};
+ const townSel=document.getElementById("postTown").value;
+ const townVal=getTownValue("postTown","postTownCustom");
+ const priceVal=document.getElementById("postPrice").value.trim();
+ const phoneRaw=document.getElementById("postPhone").value.trim();
+ const phoneNorm=formatDzPhone(phoneRaw);
+ const payload={post_type:document.getElementById("postType").value,category:document.getElementById("postCategory").value,subcategory:document.getElementById("postSubCategory").value,title:document.getElementById("postName").value.trim(),description:document.getElementById("postDesc").value.trim(),wilaya:document.getElementById("postWilaya").value,town:townVal,price:priceVal,phone:phoneRaw,owner_name:document.getElementById("postOwner").value.trim(),status:"pending"};
+ if(!payload.category||!payload.subcategory||!payload.title||!payload.description||!payload.wilaya||!townSel||!townVal||priceVal===""||!payload.owner_name){
+  alert("يرجى تعبئة جميع الخانات المطلوبة قبل إرسال الإعلان.");return;
+ }
+ if(!/^213(5|6|7)\d{8}$/.test(phoneNorm)){
+  alert("يرجى إدخال رقم هاتف أو واتساب جزائري صحيح (مثال: 0550123456).");return;
+ }
  const imageFile=optimizedImageFile||document.getElementById("postImage").files[0]||null,btn=e.target.querySelector('button[type="submit"]');
  try{
   btn.disabled=true;btn.textContent="جارٍ الإرسال...";if(imageFile)payload.image_url=await uploadListingImage(imageFile);

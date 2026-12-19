@@ -3,299 +3,654 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>حاجتي DZ — منصة الإعلانات المبوبة</title>
+<meta name="theme-color" content="#075b35">
+<title>حاجتي DZ | منصة الإعلانات المبوبة في الجزائر</title>
+<meta name="description" content="حاجتي DZ — منصة الإعلانات المبوبة في الجزائر. أعلن، ابحث، وتواصل بكل سهولة وأمان عبر 58 ولاية.">
 <style>
-:root{--green:#075b35;--green2:#087a43;--gold:#e4bd48;--bg:#f4f7f8;--ink:#18231f;--muted:#5f6f68;--line:#dfe7e2;--danger:#a33b36}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.6}
-.top{background:linear-gradient(105deg,#053d24,#087a43);color:#fff;padding:14px 4%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
-.wrap{max-width:1120px;margin:22px auto;padding:0 16px}
-.bar{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;margin-bottom:16px}
-.field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit}
-.btn{border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-family:inherit}
-.btn-green{background:var(--green2);color:#fff}.btn-gold{background:var(--gold);color:#17271f}.btn-outline{background:#fff;border:1px solid var(--line);color:var(--green)}.btn-danger{background:#fff0ef;color:var(--danger);border:1px solid #f7d2cf}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 20px rgba(22,61,40,0.06);display:flex;flex-direction:column;gap:8px}
-.badges{display:flex;gap:6px;flex-wrap:wrap}
-.badge{font-size:12px;font-weight:800;padding:3px 9px;border-radius:999px;background:#eaf4ee;color:var(--green)}
-.badge-v{background:#e7f6ed;color:#087a43;border:1px solid #b8e3c9}
-.badge-s{background:#fff6d6;color:#7a5a00;border:1px solid #f0d784}
-.price{font-weight:800;color:var(--green2);font-size:17px}
+:root{
+  --green:#075b35;--green2:#087a43;--deep:#06452b;--gold:#e4bd48;--mint:#eaf6ee;
+  --ink:#18231f;--muted:#5f6f68;--line:#dfe7e2;--bg:#f4f7f8;--white:#fff;
+  --danger:#a33b36;--blue:#2563eb;--shadow:0 8px 26px rgba(22,61,40,0.08);
+  --shadow-lg:0 16px 38px rgba(22,61,40,0.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.65;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.utility-bar{background:linear-gradient(90deg,#053d24 0%,#087a43 45%,#064c2c 100%);color:#fff;padding:7px 3.5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;border-bottom:2px solid var(--gold)}
+.utility-left,.utility-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.utility-link{color:#fff;text-decoration:none;background:none;border:0;padding:0;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.utility-link:hover{color:#ffe47a}
+
+.top{background:#fff;color:var(--ink);padding:10px 3.5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid var(--line);box-shadow:0 3px 14px rgba(0,0,0,0.05);position:sticky;top:0;z-index:15}
+.brand-wrap{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand-logo-svg{width:56px;height:48px;flex:0 0 auto}
+.brand{font-size:27px;font-weight:900;line-height:1.05;color:#0b2419}
+.brand span{color:var(--green2)}
+.brand small{display:block;font-size:11px;font-weight:700;color:#475850;margin-top:2px}
+
+.main-nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-weight:800;color:#1b2c24;font-size:14px}
+.main-nav a{color:inherit;text-decoration:none;padding:7px 11px;border-radius:10px;transition:.15s;display:inline-flex;align-items:center;gap:5px}
+.main-nav a:hover,.main-nav a.active{background:#eaf6ee;color:var(--green2)}
+
+.top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:12px;padding:9px 15px;font-weight:800;transition:transform .15s,box-shadow .15s,background .15s;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(0,0,0,0.12)}
+.btn-light{background:#fff;color:var(--green2);border:1.5px solid var(--green2)}
+.btn-green{background:linear-gradient(180deg,#0c8d4c,#066b38);color:#fff}
+.btn-outline{background:#fff;border:1px solid var(--line);color:var(--green)}
+.btn-danger{background:#fff0ef;color:var(--danger);border:1px solid #f7d2cf}
+.btn-sm{padding:6px 11px;font-size:12px;border-radius:10px}
+.fav-filter-btn.active{background:#fee4e2;color:#b42318;border-color:#fda29b}
+
+.hero{position:relative;overflow:hidden;min-height:310px;display:flex;align-items:center;padding:26px 3.5% 54px;background:linear-gradient(180deg,rgba(255,255,255,0.22) 0%,rgba(235,247,255,0.35) 55%,rgba(255,255,255,0.94) 100%),radial-gradient(circle at 50% 25%,#d8f1ff 0%,#8ec8eb 52%,#5ea7d4 100%);border-bottom:4px solid var(--gold)}
+.hero-sky-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:1360px;margin:0 auto;text-align:center}
+.hero-headline{font-size:clamp(34px,5vw,58px);font-weight:900;margin:0;line-height:1.1;color:#076335;text-shadow:0 2px 0 #fff,0 6px 18px rgba(255,255,255,0.85)}
+.hero-headline span{color:#0b261b}
+.hero-badge{display:inline-block;margin:8px auto 6px;padding:6px 26px;border-radius:999px;background:linear-gradient(90deg,#06452b,#0b8246 50%,#06452b);color:#fff;font-size:clamp(15px,2.1vw,23px);font-weight:900;border:2px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,0.16)}
+.hero-sub{margin:2px 0 18px;font-size:clamp(14px,1.8vw,20px);font-weight:900;color:#172b21;text-shadow:0 1px 0 #fff}
+.hero-sub .dot{color:var(--gold);margin:0 6px}
+
+.search{display:grid;grid-template-columns:180px 175px minmax(0,1fr) auto;gap:8px;background:#fff;padding:7px;border-radius:999px;max-width:980px;margin:0 auto;box-shadow:0 12px 28px rgba(0,40,22,0.18);border:2px solid #d5e6dc}
+.field{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-width:0;outline:none;transition:border-color .15s,box-shadow .15s}
+.field:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(8,122,67,0.12)}
+.search .field{border:0;border-left:1px solid #e6ece8;border-radius:0;padding:10px 14px;background:transparent}
+.search .field:focus{box-shadow:none}
+.search .field:last-of-type{border-left:0}
+.search .btn{border-radius:999px;padding:10px 24px;font-size:15px;white-space:nowrap}
+
+.wrap{max-width:1420px;margin:0 auto;padding:18px 22px 26px}
+.cats-strip-wrap{margin-top:-38px;position:relative;z-index:3}
+.cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.cat{background:#fff;border:1px solid #d9e4dd;border-radius:16px;padding:12px 8px;text-align:center;color:var(--ink);font-weight:800;font-size:12.5px;box-shadow:0 6px 18px rgba(22,61,40,0.08);transition:.15s;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cat span{display:block;font-size:27px;margin-bottom:4px}
+.cat:hover,.cat.active{border-color:var(--green2);background:var(--mint);color:var(--green);transform:translateY(-2px)}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.section-head-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(20px,2.4vw,25px);margin:0;color:var(--green);font-weight:900}
+.btn-all{background:linear-gradient(180deg,#0e944f,#076c39);color:#fff;border:0;border-radius:999px;padding:7px 15px;font-weight:800;font-size:13px}
 .muted{color:var(--muted);font-size:13px}
-.meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
-.actions{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
-.modal-bg{position:fixed;inset:0;background:rgba(12,24,18,0.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal-bg.open{display:flex}
-.modal{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:20px;max-height:90vh;overflow:auto;border:1px solid var(--line)}
-.check{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--green);white-space:nowrap}
-@media(max-width:900px){.bar{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.bar,.grid{grid-template-columns:1fr}}
+
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 16px;background:#fff;padding:10px 12px;border-radius:14px;border:1px solid var(--line);box-shadow:0 3px 10px rgba(22,61,40,0.04)}
+.toolbar .field{width:auto;min-width:130px;padding:8px 12px;font-size:13px}
+.toolbar .price-input{width:115px;min-width:95px}
+.chip-check{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;color:#2b3e35;background:#f4f7f5;padding:7px 11px;border-radius:10px;cursor:pointer;border:1px solid #e1e9e4;user-select:none}
+.chip-check input{accent-color:var(--green2);margin:0}
+
+.market-layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 20px rgba(22,61,40,0.07);transition:transform .18s,box-shadow .18s;padding-bottom:11px;position:relative}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.card-media{position:relative;width:100%;height:175px;background:#edf3ef;cursor:pointer;overflow:hidden}
+.listing-image{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.card:hover .listing-image{transform:scale(1.03)}
+.listing-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:44px;background:linear-gradient(135deg,#e7f4ec,#d5eadc)}
+
+.badge-type{position:absolute;top:10px;right:10px;color:#fff;font-size:11.5px;font-weight:900;padding:3px 11px;border-radius:999px;box-shadow:0 3px 8px rgba(0,0,0,0.22)}
+.badge-offer{background:#0b8a45}
+.badge-request{background:var(--blue)}
+.badge-verified{position:absolute;bottom:8px;right:8px;background:rgba(6,69,43,0.92);color:#fff;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px}
+.badge-shop{position:absolute;bottom:8px;left:8px;background:rgba(228,189,72,0.95);color:#17271f;font-size:10.5px;font-weight:900;padding:2px 8px;border-radius:999px}
+.fav-btn{position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,0.94);color:#37463f;display:grid;place-items:center;font-size:15px;box-shadow:0 3px 8px rgba(0,0,0,0.16)}
+.fav-btn.active{color:#d92d20;background:#fff}
+
+.card h3,.card p,.card-meta,.card-foot,.card-actions{margin-left:12px;margin-right:12px}
+.card h3{font-size:15px;margin-top:4px;margin-bottom:0;font-weight:900;line-height:1.35;cursor:pointer;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.card h3:hover{color:var(--green2)}
+.card-desc{margin:0;color:var(--muted);font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.card-meta{font-size:11.5px;color:#3d4d45;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding-top:7px;border-top:1px solid #eef2ef;font-size:12px}
+.price{font-weight:900;color:var(--green2);font-size:15px}
+.card-actions{display:flex;gap:6px;margin-top:4px}
+
+.skeleton{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;padding-bottom:12px}
+.sk-box{background:linear-gradient(90deg,#edf2ef 25%,#e1e9e4 50%,#edf2ef 75%);background-size:200% 100%;animation:shimmer 1.3s infinite}
+.sk-img{height:175px}
+.sk-line{height:13px;border-radius:6px;margin:10px 12px 0}
+.sk-line.short{width:55%}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.empty{background:#fff;border:1px dashed #bdcbc2;border-radius:16px;padding:34px 20px;text-align:center;color:var(--muted);grid-column:1/-1}
+
+.promo-side{position:sticky;top:82px;background:linear-gradient(165deg,#d8f5c8 0%,#eefde6 55%,#dff4d4 100%);border:1px solid #c3e3b3;border-radius:20px;padding:20px 16px;text-align:center;box-shadow:0 8px 22px rgba(22,61,40,0.08);color:var(--green)}
+.promo-star{position:absolute;top:12px;right:14px;color:#e5b92d;font-size:22px}
+.promo-side h3{margin:0 0 8px;font-size:19px;font-weight:900}
+.promo-visual{font-size:68px;line-height:1.1;margin:8px 0}
+.promo-side h2{font-size:22px;margin:4px 0 6px;font-weight:900}
+.promo-side p{color:#415f4b;font-size:13px;margin:0 0 14px}
+.promo-side .btn{width:100%;border-radius:999px;padding:12px 14px;font-size:15px}
+.promo-trust{border-top:1px solid #c3e0b5;margin-top:16px;padding-top:12px;font-size:12.5px;line-height:2;font-weight:800;color:#143b24}
+
+.panel{background:linear-gradient(110deg,#e4f7e4,#fff);border:1px solid #d8ead8;border-radius:18px;padding:22px;margin-top:22px;box-shadow:var(--shadow)}
+.notice{background:#fff8e7;border:1px solid #f0dfb4;color:#59471f;padding:12px 14px;border-radius:12px;font-size:12.5px;margin:14px 0}
+
+.trust-strip{background:linear-gradient(90deg,#fbf3d5 0%,#f7eed0 62%,#065632 62%,#087a43 100%);border-top:2px solid #e7d49a;padding:14px 3.5%;margin-top:28px}
+.trust-inner{max-width:1420px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.trust-items{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;font-weight:900;color:#173123}
+.trust-item{display:inline-flex;align-items:center;gap:6px;border-left:1px solid #d8c796;padding-left:16px}
+.trust-item:last-child{border-left:0;padding-left:0}
+.trust-brand{color:#fff;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px}
+.trust-brand span{color:#f5d664}
+.footer{background:linear-gradient(120deg,#053f27,#075b35);color:#d7e4dd;padding:22px 16px;text-align:center;font-size:12.5px}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid .full{grid-column:1/-1}
+label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
+.help{font-size:12px;color:var(--muted);margin-top:5px}
+.image-preview{display:none;width:100%;max-height:190px;object-fit:contain;border:1px dashed var(--line);border-radius:10px;margin-top:8px;background:#f7faf8}
+
+.modal-back{position:fixed;inset:0;background:rgba(0,0,0,0.62);display:grid;place-items:center;padding:15px;z-index:30;backdrop-filter:blur(2px)}
+.modal{background:#fff;border-radius:18px;padding:20px;width:min(640px,100%);max-height:92vh;overflow:auto;box-shadow:0 20px 70px rgba(0,0,0,0.3)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.modal h2{margin:0;font-size:20px;color:var(--green)}
+.x{border:0;background:#edf2ee;border-radius:9px;padding:6px 11px;font-weight:800}
+
+.detail-img{width:100%;max-height:330px;object-fit:cover;border-radius:14px;background:#edf3ef;display:block;margin-bottom:12px}
+.detail-price{font-size:24px;font-weight:900;color:var(--green2);margin:6px 0}
+.detail-meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0;font-size:13px}
+.detail-meta-box{background:#f4f7f5;border:1px solid #e1e9e4;border-radius:10px;padding:8px 10px}
+.safety-tip{background:#fff8e7;border:1px solid #f0dfb4;color:#5c471b;border-radius:12px;padding:10px 12px;font-size:12px;margin:12px 0}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#102a1f;color:#fff;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 10px 26px rgba(0,0,0,0.28);opacity:0;pointer-events:none;transition:all .22s ease;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:1180px){.market-layout{grid-template-columns:1fr}.promo-side{display:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:900px){.search{grid-template-columns:1fr 1fr;border-radius:18px}.search .field{border:1px solid var(--line);border-radius:12px;background:#fff}.search button{grid-column:1/-1}.trust-strip{background:#f7eed0}.trust-brand{color:var(--green)}}
+@media(max-width:700px){.top{justify-content:center;text-align:center;position:static}.main-nav{justify-content:center;font-size:13px}.cats-strip-wrap{margin-top:12px}.cats{grid-template-columns:repeat(3,1fr);gap:8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-media{height:135px}.form-grid,.detail-meta-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.cards{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
+
+<div class="utility-bar">
+  <div class="utility-left"><span>📍 الجزائر</span><span>🇩🇿</span></div>
+  <div class="utility-right">
+    <a class="utility-link" href="admin.html">🛡️ الإدارة</a>
+    <span>|</span>
+    <button class="utility-link" type="button" onclick="openOwnerModal()">👤 إدارة إعلاني</button>
+    <span>|</span>
+    <button class="utility-link" type="button" onclick="openPost('request')">＋ طلب خدمة</button>
+    <span>·</span>
+    <span>💛 مرحباً بكم في حاجتي DZ</span>
+  </div>
+</div>
+
 <header class="top">
-  <div><strong>🛍️ حاجتي DZ</strong> <span class="muted" style="color:#d7ece0">· إعلانات موثوقة في الجزائر</span></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="btn btn-gold" onclick="openModal('postModal')">+ أضف إعلاناً</button>
-    <a class="btn btn-outline" href="admin.html">الإدارة</a>
+  <a class="brand-wrap" href="#" onclick="clearFilters();return false">
+    <svg class="brand-logo-svg" viewBox="0 0 80 68" aria-hidden="true">
+      <path d="M26 22c0-11 28-11 28 0" fill="none" stroke="#182b22" stroke-width="5" stroke-linecap="round"/>
+      <path d="M14 22h52l5 39a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5l5-39z" fill="#0d8a49" stroke="#06452b" stroke-width="2.5"/>
+      <path d="M25 43c6-6 13-4 15 1 2-5 9-7 15-1l-5 8-10-2-10 2-5-8z" fill="#f3cf54"/>
+    </svg>
+    <div class="brand">حاجتي <span>DZ</span><small>كل ما تحتاجه في مكان واحد</small></div>
+  </a>
+  <nav class="main-nav">
+    <a class="active" href="#" onclick="clearFilters();return false">⌂ الرئيسية</a>
+    <a href="#categoriesSection">▦ أقسام الإعلانات</a>
+    <a href="#latestSection">أحدث الإعلانات</a>
+    <a href="#needPanel">أضف طلباً</a>
+    <button class="btn btn-light btn-sm" type="button" onclick="openPost('offer')">🎧 مساعدة</button>
+  </nav>
+  <div class="top-actions">
+    <button class="btn btn-green" type="button" onclick="openPost('offer')">＋ أضف إعلاناً</button>
   </div>
 </header>
 
+<section class="hero">
+  <svg class="hero-sky-art" viewBox="0 0 1440 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#8cc9ec"/><stop offset="62%" stop-color="#d8effc"/><stop offset="100%" stop-color="#ffffff"/></linearGradient></defs>
+    <rect width="1440" height="360" fill="url(#skyGrad)"/>
+    <g transform="translate(260,34)" opacity="0.88" fill="#e6eef3" stroke="#b6cad6" stroke-width="2">
+      <path d="M55 245 C50 150 20 80 0 25 C28 65 46 130 50 245 Z"/>
+      <path d="M65 245 C70 150 100 80 120 25 C92 65 74 130 70 245 Z"/>
+      <path d="M60 245 C58 140 58 65 60 0 C62 65 62 140 60 245 Z"/>
+      <rect x="10" y="245" width="100" height="60" rx="4"/>
+    </g>
+    <path d="M1040 360 Q1180 180 1440 130 L1440 360 Z" fill="#0b8546"/>
+    <path d="M1140 360 Q1240 240 1440 205 L1440 360 Z" fill="#fff"/>
+    <path d="M1230 360 Q1310 295 1440 275 L1440 360 Z" fill="#d62828"/>
+    <path d="M1030 360 Q1175 170 1440 120" fill="none" stroke="#e4bd48" stroke-width="9"/>
+  </svg>
+  <div class="hero-inner">
+    <h1 class="hero-headline">حاجتي <span>DZ</span></h1>
+    <div class="hero-badge">منصة الإعلانات المبوبة في الجزائر</div>
+    <p class="hero-sub">أعلن <span class="dot">•</span> ابحث <span class="dot">•</span> تواصل بكل سهولة وأمان</p>
+    <div class="search">
+      <select id="kind" class="field" aria-label="الأقسام" onchange="syncCatFromSelect()">
+        <option value="">كل الأقسام</option><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option>
+        <option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option>
+      </select>
+      <select id="wilaya" class="field" aria-label="الولايات" onchange="renderListings()"><option value="">كل الولايات</option></select>
+      <input id="q" class="field" placeholder="ابحث عن منتج، خدمة أو بلدية..." oninput="renderListings()">
+      <button class="btn btn-green" type="button" onclick="renderListings()">🔍 بحث الآن</button>
+    </div>
+  </div>
+</section>
+
 <main class="wrap">
-  <section class="bar">
-    <input class="field" id="qInput" placeholder="ابحث عن منتج أو خدمة..." oninput="applyFilters()">
-    <select class="field" id="wilayaSelect" onchange="applyFilters()"><option value="">كل الولايات</option></select>
-    <select class="field" id="catSelect" onchange="applyFilters()"><option value="">كل الأقسام</option></select>
-    <select class="field" id="sortSelect" onchange="applyFilters()">
-      <option value="new">الأحدث</option>
-      <option value="price_asc">الأقل سعراً</option>
-      <option value="price_desc">الأعلى سعراً</option>
-      <option value="views">الأكثر مشاهدة</option>
-    </select>
-    <label class="check"><input type="checkbox" id="verifiedOnly" onchange="applyFilters()"> موثّق فقط</label>
+  <section id="categoriesSection" class="cats-strip-wrap"><div class="cats" id="categories"></div></section>
+
+  <section id="latestSection" style="margin-top:24px">
+    <div class="section-head">
+      <div class="section-head-left">
+        <h2 id="listingTitle">أحدث الإعلانات والطلبات</h2>
+        <button class="btn-all" type="button" onclick="clearFilters()">عرض جميع الإعلانات</button>
+      </div>
+      <span class="muted" id="count">جارٍ التحميل…</span>
+    </div>
+
+    <div class="toolbar">
+      <select id="sort" class="field" onchange="renderListings()">
+        <option value="new">الأحدث أولاً</option><option value="old">الأقدم أولاً</option>
+        <option value="price_asc">السعر: الأقل أولاً</option><option value="price_desc">السعر: الأعلى أولاً</option>
+      </select>
+      <select id="filterType" class="field" onchange="renderListings()">
+        <option value="">العروض والطلبات</option><option value="offer">عروض / للبيع فقط</option><option value="request">طلبات فقط</option>
+      </select>
+      <input id="minPrice" class="field price-input" type="number" min="0" placeholder="أقل سعر (دج)" oninput="renderListings()">
+      <input id="maxPrice" class="field price-input" type="number" min="0" placeholder="أعلى سعر (دج)" oninput="renderListings()">
+      <label class="chip-check"><input type="checkbox" id="withImageOnly" onchange="renderListings()"> 📷 بصور فقط</label>
+      <label class="chip-check"><input type="checkbox" id="verifiedOnly" onchange="renderListings()"> ✓ موثّقة فقط</label>
+      <button class="btn btn-outline btn-sm fav-filter-btn" id="favFilterBtn" type="button" onclick="toggleFavFilter()">♥ المفضلة (<span id="favCount">0</span>)</button>
+      <button class="btn btn-outline btn-sm" type="button" onclick="clearFilters()">إعادة ضبط</button>
+    </div>
+
+    <div class="market-layout">
+      <div class="cards" id="listings">
+        <div class="skeleton"><div class="sk-box sk-img"></div><div class="sk-box sk-line"></div><div class="sk-box sk-line short"></div></div>
+        <div class="skeleton"><div class="sk-box sk-img"></div><div class="sk-box sk-line"></div><div class="sk-box sk-line short"></div></div>
+        <div class="skeleton"><div class="sk-box sk-img"></div><div class="sk-box sk-line"></div><div class="sk-box sk-line short"></div></div>
+        <div class="skeleton"><div class="sk-box sk-img"></div><div class="sk-box sk-line"></div><div class="sk-box sk-line short"></div></div>
+      </div>
+      <aside class="promo-side">
+        <div class="promo-star">★</div>
+        <h3>أحدث الإعلانات</h3>
+        <div class="promo-visual">📣</div>
+        <h2>أضف إعلانك الآن</h2>
+        <p>بكل سهولة ومجاناً في كل الجزائر</p>
+        <button class="btn btn-green" type="button" onclick="openPost('offer')">＋ إنشاء إعلان جديد</button>
+        <div class="promo-trust">🛡️ إعلانات منظّمة ومراجعة<br>⚡ ضغط ذكي للصور لسرعة التصفح<br>🇩🇿 مجتمع من 58 ولاية</div>
+      </aside>
+    </div>
   </section>
 
-  <div id="statusMsg" class="muted" style="margin-bottom:12px">جارٍ تحميل الإعلانات...</div>
-  <section class="grid" id="listingsGrid"></section>
+  <section id="needPanel" class="panel">
+    <h2 style="margin:0 0 6px;font-size:20px;color:var(--green)">لم تجد ما تبحث عنه؟</h2>
+    <p class="muted">انشر طلبك مجاناً، ودع مقدمي الخدمات أو البائعين يتواصلون معك مباشرة.</p>
+    <button class="btn btn-green" type="button" onclick="openPost('request')">＋ أضف طلباً جديداً</button>
+  </section>
+
+  <div class="notice" id="connectionNotice">جارٍ الاتصال بقاعدة بيانات حاجتي DZ…</div>
 </main>
 
-<!-- نافذة تفاصيل الإعلان -->
-<div class="modal-bg" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
-  <div class="modal" id="detailBody"></div>
+<section class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-items">
+      <div class="trust-item">🛡️ إعلانات موثوقة ومراقبة</div>
+      <div class="trust-item">⚡ نشر سريع وسهل</div>
+      <div class="trust-item">👥 مجتمع كبير في كل الجزائر</div>
+      <div class="trust-item">🔒 بياناتك آمنة ومحمية</div>
+    </div>
+    <div class="trust-brand">💛 حاجتي <span>DZ</span> ... خيارك الأمثل لبيع وشراء ما تحتاجه</div>
+  </div>
+</section>
+
+<footer class="footer">
+  💚 حاجتي DZ © <span id="year"></span> — كل ما تحتاجه في مكان واحد، في كل الجزائر.<br>
+  لا تمثل المنصة ضماناً لجودة العروض أو المعاملات بين المستخدمين.
+  <div style="margin-top:10px">
+    <button class="btn btn-outline btn-sm" type="button" onclick="openOwnerModal()">إدارة إعلاني برقم الإعلان ورمز الملكية</button>
+  </div>
+</footer>
+
+<div class="modal-back hidden" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
+ <div class="modal"><div class="modal-head"><h2 id="detailTitle">تفاصيل الإعلان</h2><button class="x" onclick="closeModal('detailModal')">✕</button></div><div id="detailBody"></div></div>
 </div>
 
-<!-- نافذة إضافة إعلان -->
-<div class="modal-bg" id="postModal" onclick="if(event.target===this)closeModal('postModal')">
-  <div class="modal">
-    <h3 style="margin:0 0 10px;color:var(--green)">إضافة إعلان جديد</h3>
-    <form onsubmit="submitListing(event)">
-      <label>العنوان</label><input class="field" id="pTitle" required>
-      <label style="margin-top:8px;display:block">الولاية</label><input class="field" id="pWilaya" placeholder="مثال: تلمسان" required>
-      <label style="margin-top:8px;display:block">القسم</label><input class="field" id="pCat" placeholder="مثال: إلكترونيات" required>
-      <label style="margin-top:8px;display:block">السعر (دج)</label><input class="field" id="pPrice" type="number" min="0" step="any">
-      <label style="margin-top:8px;display:block">اسم المعلن</label><input class="field" id="pOwner" required>
-      <label style="margin-top:8px;display:block">رقم الهاتف / واتساب</label><input class="field" id="pPhone" required>
-      <label style="margin-top:8px;display:block">الوصف</label><textarea class="field" id="pDesc" rows="3"></textarea>
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <button class="btn btn-green" style="flex:1">إرسال للمراجعة</button>
-        <button type="button" class="btn btn-outline" onclick="closeModal('postModal')">إلغاء</button>
-      </div>
-      <p class="muted" id="postMsg"></p>
-    </form>
-  </div>
+<div class="modal-back hidden" id="postModal" onclick="if(event.target===this)closeModal('postModal')">
+ <div class="modal">
+  <div class="modal-head"><h2 id="postTitle">إضافة إعلان</h2><button class="x" onclick="closeModal('postModal')">✕</button></div>
+  <form id="postForm" onsubmit="savePost(event)">
+   <div class="form-grid">
+    <div><label>نوع المنشور</label><select class="field" id="postType"><option value="offer">أعرض منتجاً أو خدمة</option><option value="request">أبحث عن منتج أو خدمة</option></select></div>
+    <div><label>القسم</label><select class="field" id="postCategory" required><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option><option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option></select></div>
+    <div class="full"><label>العنوان</label><input class="field" id="postName" required maxlength="80" placeholder="مثلاً: كهربائي منازل أو أبحث عن حاسوب"></div>
+    <div class="full"><label>التفاصيل</label><textarea class="field" id="postDesc" rows="3" maxlength="600" placeholder="اكتب التفاصيل المهمة بوضوح"></textarea></div>
+    <div class="full">
+     <label>صورة المنتج أو الخدمة (اختياري)</label>
+     <input class="field" id="postImage" type="file" accept="image/jpeg,image/png,image/webp">
+     <div class="help" id="imageOptHelp">يتم ضغط الصورة تلقائياً قبل الرفع لتسريع التحميل وتوفير البيانات.</div>
+     <img id="postImagePreview" class="image-preview" alt="معاينة الصورة قبل النشر">
+    </div>
+    <div><label>الولاية</label><select class="field" id="postWilaya" required></select></div>
+    <div><label>البلدية</label><input class="field" id="postTown" placeholder="اسم البلدية"></div>
+    <div><label>السعر (اختياري بالدينار)</label><input class="field" id="postPrice" type="number" min="0" placeholder="اتركه فارغاً إن لم ينطبق"></div>
+    <div><label>رقم واتساب أو الهاتف</label><input class="field" id="postPhone" inputmode="tel" placeholder="مثال: 0550123456"></div>
+    <div class="full"><label>اسم صاحب الإعلان</label><input class="field" id="postOwner" required maxlength="50" placeholder="الاسم أو اسم النشاط"></div>
+   </div>
+   <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-green" type="submit">نشر الإعلان للمراجعة</button><button class="btn btn-outline" type="button" onclick="closeModal('postModal')">إلغاء</button></div>
+  </form>
+ </div>
 </div>
 
-<!-- نافذة الإبلاغ -->
-<div class="modal-bg" id="reportModal" onclick="if(event.target===this)closeModal('reportModal')">
-  <div class="modal">
-    <h3 style="margin:0 0 10px;color:var(--danger)">الإبلاغ عن إعلان</h3>
-    <form onsubmit="submitReport(event)">
-      <input type="hidden" id="rListingId">
-      <label>سبب البلاغ</label>
-      <select class="field" id="rReason" required>
-        <option value="احتيال أو سعر وهمي">احتيال أو سعر وهمي</option>
-        <option value="محتوى مخالف أو غير لائق">محتوى مخالف أو غير لائق</option>
-        <option value="معلومات تواصل خاطئة">معلومات تواصل خاطئة</option>
-        <option value="إعلان مكرر">إعلان مكرر</option>
-      </select>
-      <label style="margin-top:8px;display:block">ملاحظات إضافية (اختياري)</label>
-      <textarea class="field" id="rNotes" rows="3" placeholder="وضّح التفاصيل باختصار..."></textarea>
-      <div style="display:flex;gap:8px;margin-top:12px">
-        <button class="btn btn-danger" style="flex:1">إرسال البلاغ</button>
-        <button type="button" class="btn btn-outline" onclick="closeModal('reportModal')">إلغاء</button>
-      </div>
-      <p class="muted" id="reportMsg"></p>
-    </form>
+<div class="modal-back hidden" id="ownerModal" onclick="if(event.target===this)closeModal('ownerModal')">
+ <div class="modal">
+  <div class="modal-head"><h2>إدارة إعلاني</h2><button class="x" onclick="closeModal('ownerModal')">✕</button></div>
+  <p class="help">أدخل رقم الإعلان ورمز الملكية اللذين احتفظت بهما بعد النشر.</p>
+  <div class="form-grid">
+   <div class="full"><label>رقم الإعلان (UUID)</label><input class="field" id="ownerListingId" autocomplete="off"></div>
+   <div class="full"><label>رمز الملكية (26 حرفًا)</label><input class="field" id="ownerToken" autocomplete="off"></div>
   </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+   <button class="btn btn-green" onclick="ownerLoad()">استرجاع الإعلان</button>
+   <button class="btn btn-danger" onclick="ownerDelete()">حذف الإعلان</button>
+  </div>
+  <div id="ownerEditArea" class="hidden" style="margin-top:16px">
+   <hr><h3>تعديل بيانات الإعلان</h3>
+   <div class="form-grid">
+    <div><label>نوع المنشور</label><select class="field" id="editPostType"><option value="offer">عرض</option><option value="request">طلب</option></select></div>
+    <div><label>القسم</label><select class="field" id="editCategory"><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option><option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option></select></div>
+    <div class="full"><label>العنوان</label><input class="field" id="editTitle" maxlength="80"></div>
+    <div class="full"><label>التفاصيل</label><textarea class="field" id="editDesc" rows="3" maxlength="600"></textarea></div>
+    <div><label>الولاية</label><select class="field" id="editWilaya"></select></div>
+    <div><label>البلدية</label><input class="field" id="editTown"></div>
+    <div><label>السعر بالدينار</label><input class="field" id="editPrice" type="number" min="0"></div>
+    <div><label>الهاتف</label><input class="field" id="editPhone" inputmode="tel"></div>
+    <div class="full"><label>اسم صاحب الإعلان</label><input class="field" id="editOwner" maxlength="50"></div>
+   </div>
+   <button class="btn btn-green" style="margin-top:12px" onclick="ownerSaveEdit()">حفظ التعديل وإرساله للمراجعة</button>
+  </div>
+  <div id="ownerMessage" class="help" aria-live="polite" style="margin-top:10px"></div>
+ </div>
 </div>
+
+<div class="modal-back hidden" id="postReceiptModal">
+ <div class="modal">
+  <div class="modal-head"><h2>تم إرسال إعلانك بنجاح</h2><button class="x" onclick="closeModal('postReceiptModal')">✕</button></div>
+  <p>احتفظ بهذه المعلومات لإدارة إعلانك لاحقًا. رمز الملكية لا يمكن استعادته إذا فقدته.</p>
+  <label>رقم الإعلان</label><div style="display:flex;gap:8px"><input class="field" id="receiptId" readonly><button class="btn btn-outline" onclick="copyField('receiptId')">نسخ</button></div>
+  <label style="margin-top:10px">رمز الملكية</label><div style="display:flex;gap:8px"><input class="field" id="receiptToken" readonly><button class="btn btn-outline" onclick="copyField('receiptToken')">نسخ</button></div>
+  <p class="help">الإعلان ينتظر مراجعة الإدارة قبل ظهوره للزوار.</p>
+  <button class="btn btn-green" onclick="closeModal('postReceiptModal');openOwnerModal()">إدارة هذا الإعلان</button>
+ </div>
+</div>
+
+<div class="modal-back hidden" id="reportModal" onclick="if(event.target===this)closeModal('reportModal')">
+ <div class="modal" style="width:min(440px,100%)">
+  <div class="modal-head"><h2>الإبلاغ عن إعلان</h2><button class="x" onclick="closeModal('reportModal')">✕</button></div>
+  <p class="help" id="reportTargetTitle"></p>
+  <form onsubmit="submitReport(event)">
+   <label>سبب الإبلاغ</label>
+   <select class="field" id="reportReason" required>
+    <option value="سعر وهمي أو غير واضح">سعر وهمي أو غير واضح</option>
+    <option value="محتوى مخالف أو احتيالي">محتوى مخالف أو احتيالي</option>
+    <option value="إعلان مكرر">إعلان مكرر</option>
+    <option value="معلومات تواصل خاطئة">معلومات تواصل خاطئة</option>
+    <option value="قسم غير مناسب">قسم غير مناسب</option>
+   </select>
+   <label style="margin-top:10px">تفاصيل إضافية (اختياري)</label>
+   <textarea class="field" id="reportNotes" rows="3" maxlength="300" placeholder="اشرح المشكلة باختصار..."></textarea>
+   <div style="display:flex;gap:8px;margin-top:12px">
+    <button class="btn btn-danger" type="submit">إرسال البلاغ</button>
+    <button class="btn btn-outline" type="button" onclick="closeModal('reportModal')">إلغاء</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
 const SUPABASE_URL="https://bqlhlgjuajfdkbslyrft.supabase.co";
 const SUPABASE_KEY="sb_publishable_0BDLWmeXS7lAicl2GcguEQ_dSMvaaEA";
-let allRows=[];
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const pubHeaders=(x={})=>({"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,...x});
+const TABLE="listings";
+const REPORTS_TABLE="reports";
+const IMAGE_BUCKET="listing-images";
+const wilayas=["أدرار","الشلف","الأغواط","أم البواقي","باتنة","بجاية","بسكرة","بشار","البليدة","البويرة","تمنراست","تبسة","تلمسان","تيارت","تيزي وزو","الجزائر","الجلفة","جيجل","سطيف","سعيدة","سكيكدة","سيدي بلعباس","عنابة","قالمة","قسنطينة","المدية","مستغانم","المسيلة","معسكر","ورقلة","وهران","البيض","إليزي","برج بوعريريج","بومرداس","الطارف","تندوف","تيسمسيلت","الوادي","خنشلة","سوق أهراس","تيبازة","ميلة","عين الدفلى","النعامة","عين تموشنت","غرداية","غليزان","تيميمون","برج باجي مختار","أولاد جلال","بني عباس","عين صالح","عين قزام","تقرت","جانت","المغير","المنيعة"];
+const cats=[["🛒","كل الأقسام"],["🛍️","منتجات"],["🧰","خدمات"],["💼","عمل وفرص"],["📚","تعليم وتكوين"],["🏠","سكن وعقار"],["🚗","نقل"],["🤝","مساعدة واحتياجات اجتماعية"]];
 
-function openModal(id){document.getElementById(id).classList.add("open")}
-function closeModal(id){document.getElementById(id).classList.remove("open")}
+let posts=[],favorites=JSON.parse(localStorage.getItem("hajati_favs")||"[]"),activeCat="",showFavsOnly=false,connectionReady=false,optimizedImageFile=null,selectedImagePreviewUrl="",currentReportListing=null;
 
-async function trackEvent(id,eventName){
-  try{
-    await fetch(`${SUPABASE_URL}/rest/v1/rpc/hajati_track_event`,{
-      method:"POST",
-      headers:pubHeaders({"Content-Type":"application/json"}),
-      body:JSON.stringify({p_id:id,p_event:eventName})
-    });
-  }catch(_){}
+function headers(extra={}){return {"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY,...extra}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove("show"),2600)}
+function timeAgo(ts){if(!ts||isNaN(ts))return "";const s=Math.floor((Date.now()-ts)/1000);if(s<60)return "الآن";const m=Math.floor(s/60);if(m<60)return `منذ ${m} د`;const h=Math.floor(m/60);if(h<24)return `منذ ${h} س`;const d=Math.floor(h/24);if(d<30)return `منذ ${d} يوم`;return new Date(ts).toLocaleDateString("ar-DZ")}
+function setNotice(msg,isError=false){const n=document.getElementById("connectionNotice");if(n){n.textContent=msg;n.style.background=isError?"#fff0ef":"#fff8e7";n.style.color=isError?"#8b2924":"#59471f"}}
+function mapRow(r){return {id:r.id,type:r.post_type||"offer",category:r.category,name:r.title,desc:r.description||"",wilaya:r.wilaya||"",town:r.town||"",price:r.price||"",phone:r.phone||"",owner:r.owner_name||"",image_url:r.image_url||"",is_verified:!!r.is_verified,seller_type:r.seller_type||"individual",views_count:Number(r.views_count||0),contact_clicks:Number(r.contact_clicks||0),date:new Date(r.created_at).getTime(),status:r.status}}
+
+async function trackEvent(id,ev){
+ try{await fetch(`${SUPABASE_URL}/rest/v1/rpc/hajati_track_event`,{method:"POST",headers:headers({"Content-Type":"application/json"}),body:JSON.stringify({p_id:id,p_event:ev})});}catch(_){}
 }
 
 async function loadListings(){
-  const msg=document.getElementById("statusMsg");
-  try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/listings?select=*&status=eq.approved&order=created_at.desc`,{headers:pubHeaders()});
-    if(!res.ok)throw new Error("تعذر جلب الإعلانات");
-    allRows=await res.json();
-    fillSelects(allRows);
-    applyFilters();
-    msg.textContent=`عدد الإعلانات المقبولة: ${allRows.length}`;
-  }catch(err){
-    msg.textContent=err.message;
-  }
+ try{
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=*&status=eq.approved&order=created_at.desc`,{headers:headers()});
+  if(!res.ok)throw new Error(await res.text());
+  posts=(await res.json()).map(mapRow);
+  connectionReady=true;
+  setNotice("متصل بقاعدة البيانات. الإعلانات المقبولة تظهر لجميع زوار المنصة. تحقّق من هوية الطرف الآخر قبل أي تعامل.");
+  renderListings();
+  const qId=new URLSearchParams(location.search).get("id");
+  if(qId&&posts.some(x=>String(x.id)===String(qId)))openDetail(qId);
+ }catch(err){
+  connectionReady=false;
+  setNotice("تعذر تحميل الإعلانات من قاعدة البيانات. تأكد من إعداد سياسات القراءة في Supabase ثم حدّث الصفحة.",true);
+  document.getElementById("listings").innerHTML='<div class="empty">لم نتمكن من تحميل الإعلانات حالياً. يرجى المحاولة لاحقاً.</div>';
+  document.getElementById("count").textContent="—";
+ }
+}
+function fillWilayas(){const opts='<option value="">كل الولايات</option>'+wilayas.map(w=>`<option>${w}</option>`).join("");document.getElementById("wilaya").innerHTML=opts;document.getElementById("postWilaya").innerHTML='<option value="">اختر الولاية</option>'+wilayas.map(w=>`<option>${w}</option>`).join("")}
+function renderCats(){document.getElementById("categories").innerHTML=cats.map(([icon,name])=>{const isAll=name==="كل الأقسام";const isActive=(isAll&&!activeCat)||activeCat===name;return `<button class="cat ${isActive?'active':''}" onclick="selectCat('${isAll?'':name}')"><span>${icon}</span>${name}</button>`}).join("")}
+function selectCat(c){activeCat=c;document.getElementById("kind").value=c;renderCats();renderListings()}
+function syncCatFromSelect(){activeCat=document.getElementById("kind").value;renderCats();renderListings()}
+function toggleFavFilter(){showFavsOnly=!showFavsOnly;document.getElementById("favFilterBtn").classList.toggle("active",showFavsOnly);renderListings()}
+function clearFilters(){activeCat="";showFavsOnly=false;document.getElementById("favFilterBtn").classList.remove("active");["q","wilaya","kind","filterType","minPrice","maxPrice"].forEach(id=>document.getElementById(id).value="");document.getElementById("withImageOnly").checked=false;document.getElementById("verifiedOnly").checked=false;document.getElementById("sort").value="new";renderCats();renderListings()}
+function toggleFav(id,e){if(e)e.stopPropagation();const k=String(id);if(favorites.includes(k)){favorites=favorites.filter(x=>x!==k);showToast("أُزيل من المفضلة")}else{favorites.push(k);showToast("أُضيف إلى المفضلة")}localStorage.setItem("hajati_favs",JSON.stringify(favorites));renderListings()}
+
+function renderListings(){
+ document.getElementById("favCount").textContent=favorites.length;
+ const q=document.getElementById("q").value.trim().toLowerCase(),w=document.getElementById("wilaya").value,c=document.getElementById("kind").value,t=document.getElementById("filterType").value;
+ const minP=parseFloat(document.getElementById("minPrice").value),maxP=parseFloat(document.getElementById("maxPrice").value);
+ const imgOnly=document.getElementById("withImageOnly").checked,verOnly=document.getElementById("verifiedOnly").checked,sort=document.getElementById("sort").value;
+ let arr=posts.filter(p=>{
+  if(showFavsOnly&&!favorites.includes(String(p.id)))return false;
+  if(q&&!(p.name+" "+p.desc+" "+p.category+" "+p.town+" "+p.wilaya).toLowerCase().includes(q))return false;
+  if(w&&p.wilaya!==w)return false;if(c&&p.category!==c)return false;if(t&&p.type!==t)return false;
+  if(imgOnly&&!p.image_url)return false;if(verOnly&&!p.is_verified)return false;
+  const numP=Number(p.price||0);
+  if(!isNaN(minP)&&(!p.price||numP<minP))return false;
+  if(!isNaN(maxP)&&(!p.price||numP>maxP))return false;
+  return true;
+ });
+ arr.sort((a,b)=>sort==="old"?a.date-b.date:sort==="price_asc"?(Number(a.price)||9e15)-(Number(b.price)||9e15):sort==="price_desc"?(Number(b.price)||-1)-(Number(a.price)||-1):b.date-a.date);
+ document.getElementById("count").textContent=arr.length+" نتيجة";
+ document.getElementById("listingTitle").textContent=showFavsOnly?"إعلاناتي المفضلة":(activeCat||"أحدث الإعلانات والطلبات");
+ document.getElementById("listings").innerHTML=arr.length?arr.map(p=>{
+  const isReq=p.type==="request",isFav=favorites.includes(String(p.id)),safeId=String(p.id).replace(/'/g,"");
+  return `<article class="card">
+   <div class="card-media" onclick="openDetail('${safeId}')">
+    ${p.image_url?`<img class="listing-image" src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">`:`<div class="listing-placeholder">${isReq?"🔎":"🏷️"}</div>`}
+    <span class="badge-type ${isReq?"badge-request":"badge-offer"}">${isReq?"طلب":"للبيع / عرض"}</span>
+    ${p.is_verified?`<span class="badge-verified">✓ موثّق</span>`:`<span class="badge-verified">✓ مراجَع</span>`}
+    ${p.seller_type==="shop"?`<span class="badge-shop">🏪 متجر</span>`:""}
+    <button class="fav-btn ${isFav?"active":""}" type="button" title="المفضلة" onclick="toggleFav('${safeId}',event)">${isFav?"♥":"♡"}</button>
+   </div>
+   <h3 onclick="openDetail('${safeId}')">${esc(p.name)}</h3>
+   <p class="card-desc">${esc(p.desc||"لا توجد تفاصيل إضافية.")}</p>
+   <div class="card-meta"><span>📍 ${esc([p.wilaya,p.town].filter(Boolean).join("، ")||"الجزائر")}</span><span>${timeAgo(p.date)}</span></div>
+   <div class="card-foot"><span class="price">${p.price?esc(Number(p.price).toLocaleString("ar-DZ"))+" دج":"عند التواصل"}</span><span>${esc(p.owner)}</span></div>
+   <div class="card-actions"><button class="btn btn-green btn-sm" style="flex:1" onclick="contact('${safeId}')">واتساب</button><button class="btn btn-outline btn-sm" onclick="openDetail('${safeId}')">التفاصيل</button></div>
+  </article>`;
+ }).join(""):'<div class="empty">لا توجد إعلانات مطابقة لخيارات البحث الحالية.<br><button class="btn btn-outline btn-sm" style="margin-top:10px" onclick="clearFilters()">إعادة ضبط الفلاتر</button></div>';
 }
 
-function fillSelects(rows){
-  const wSel=document.getElementById("wilayaSelect");
-  const cSel=document.getElementById("catSelect");
-  const wilayas=[...new Set(rows.map(r=>r.wilaya).filter(Boolean))].sort();
-  const cats=[...new Set(rows.map(r=>r.category).filter(Boolean))].sort();
-  wSel.innerHTML='<option value="">كل الولايات</option>'+wilayas.map(w=>`<option value="${esc(w)}">${esc(w)}</option>`).join("");
-  cSel.innerHTML='<option value="">كل الأقسام</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+function openDetail(id){
+ const p=posts.find(x=>String(x.id)===String(id));if(!p)return;
+ p.views_count=(p.views_count||0)+1;
+ trackEvent(p.id,"view");
+ const isReq=p.type==="request",safeId=String(p.id).replace(/'/g,"");
+ document.getElementById("detailTitle").textContent=p.name;
+ document.getElementById("detailBody").innerHTML=`
+  ${p.image_url?`<img class="detail-img" src="${esc(p.image_url)}" alt="${esc(p.name)}">`:""}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+   <span class="badge-type ${isReq?"badge-request":"badge-offer"}" style="position:static">${isReq?"طلب":"للبيع / عرض"}</span>
+   <span style="font-size:12px;font-weight:800;color:var(--green);background:var(--mint);padding:3px 10px;border-radius:999px">${p.is_verified?"✓ حساب/إعلان موثّق":"✓ مراجَع"}</span>
+   ${p.seller_type==="shop"?`<span style="font-size:12px;font-weight:800;background:#fff4cc;color:#5a4300;padding:3px 10px;border-radius:999px">🏪 متجر</span>`:""}
+   <span class="muted">👁️ ${p.views_count} مشاهدة · ${timeAgo(p.date)}</span>
+  </div>
+  <div class="detail-price">${p.price?esc(Number(p.price).toLocaleString("ar-DZ"))+" دج":"السعر عند التواصل"}</div>
+  <p style="white-space:pre-wrap;color:#273830;margin:8px 0">${esc(p.desc||"لا توجد تفاصيل إضافية.")}</p>
+  <div class="detail-meta-grid">
+   <div class="detail-meta-box"><strong>القسم:</strong> ${esc(p.category||"—")}</div>
+   <div class="detail-meta-box"><strong>الموقع:</strong> ${esc([p.town,p.wilaya].filter(Boolean).join("، ")||"غير محدد")}</div>
+   <div class="detail-meta-box"><strong>صاحب الإعلان:</strong> ${esc(p.owner||"—")}</div>
+   <div class="detail-meta-box"><strong>التواصل:</strong> ${p.phone?esc(p.phone):"غير مضاف"}</div>
+  </div>
+  <div class="safety-tip">🛡️ <strong>نصيحة أمان:</strong> لا تقم بتحويل أي مبلغ قبل معاينة المنتج أو التأكد من هوية الطرف الآخر.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+   <button class="btn btn-green" style="flex:1" onclick="contact('${safeId}')">💬 تواصل عبر واتساب</button>
+   ${p.phone?`<a class="btn btn-light" href="tel:${esc(p.phone.replace(/\s+/g,''))}">📞 اتصال</a>`:""}
+   <button class="btn btn-outline" onclick="shareListing('${safeId}')">↗ مشاركة</button>
+   <button class="btn btn-danger" onclick="openReport('${safeId}')">⚑ إبلاغ</button>
+  </div>`;
+ document.getElementById("detailModal").classList.remove("hidden");
 }
 
-function applyFilters(){
-  const q=document.getElementById("qInput").value.trim().toLowerCase();
-  const w=document.getElementById("wilayaSelect").value;
-  const c=document.getElementById("catSelect").value;
-  const vOnly=document.getElementById("verifiedOnly").checked;
-  const sort=document.getElementById("sortSelect").value;
-
-  let list=allRows.filter(r=>{
-    if(w && r.wilaya!==w)return false;
-    if(c && r.category!==c)return false;
-    if(vOnly && !r.is_verified)return false;
-    if(q){
-      const hay=`${r.title||""} ${r.description||""} ${r.wilaya||""} ${r.category||""}`.toLowerCase();
-      if(!hay.includes(q))return false;
-    }
-    return true;
-  });
-
-  if(sort==="price_asc")list.sort((a,b)=>(Number(a.price)||0)-(Number(b.price)||0));
-  else if(sort==="price_desc")list.sort((a,b)=>(Number(b.price)||0)-(Number(a.price)||0));
-  else if(sort==="views")list.sort((a,b)=>(Number(b.views_count)||0)-(Number(a.views_count)||0));
-
-  renderGrid(list);
-}
-
-function renderGrid(list){
-  const grid=document.getElementById("listingsGrid");
-  if(!list.length){
-    grid.innerHTML='<div class="card muted">لا توجد إعلانات مطابقة للبحث.</div>';
-    return;
-  }
-  grid.innerHTML=list.map(r=>{
-    const price=r.price?`${Number(r.price).toLocaleString("ar-DZ")} دج`:"حسب الاتفاق";
-    return `
-      <article class="card">
-        <div class="badges">
-          ${r.is_verified?'<span class="badge badge-v">✓ موثّق</span>':""}
-          <span class="badge ${r.seller_type==="shop"?"badge-s":""}">${r.seller_type==="shop"?"🏪 متجر":"👤 فرد"}</span>
-          <span class="badge">${esc(r.category||"عام")}</span>
-        </div>
-        <h3 style="margin:0;font-size:16px">${esc(r.title)}</h3>
-        <div class="price">${price}</div>
-        <div class="muted">${esc(r.wilaya||"")} · ${esc(r.owner_name||"")}</div>
-        <div class="meta"><span>👁️ ${Number(r.views_count||0)}</span><span>💬 ${Number(r.contact_clicks||0)}</span></div>
-        <div class="actions">
-          <button class="btn btn-green" style="flex:1" onclick="openDetail('${r.id}')">التفاصيل والتواصل</button>
-          <button class="btn btn-outline" onclick="openReport('${r.id}')">إبلاغ</button>
-        </div>
-      </article>
-    `;
-  }).join("");
-}
-
-async function openDetail(id){
-  const r=allRows.find(x=>String(x.id)===String(id));
-  if(!r)return;
-  await trackEvent(r.id,"view");
-  r.views_count=(Number(r.views_count)||0)+1;
-  applyFilters();
-
-  const cleanPhone=String(r.phone||"").replace(/[^\d]/g,"");
-  const waHref=cleanPhone?`https://wa.me/${cleanPhone}`:"#";
-  const price=r.price?`${Number(r.price).toLocaleString("ar-DZ")} دج`:"حسب الاتفاق";
-
-  document.getElementById("detailBody").innerHTML=`
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-      <h3 style="margin:0;color:var(--green)">${esc(r.title)}</h3>
-      <button class="btn btn-outline" onclick="closeModal('detailModal')">✕</button>
-    </div>
-    <div class="price" style="margin:8px 0">${price}</div>
-    <p class="muted">${esc(r.wilaya||"")} · ${esc(r.category||"")} · ${r.seller_type==="shop"?"متجر":"فرد"}${r.is_verified?" · موثّق ✓":""}</p>
-    <p style="white-space:pre-line">${esc(r.description||"لا يوجد وصف إضافي.")}</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-      ${cleanPhone?`<a class="btn btn-green" target="_blank" rel="noopener" href="${waHref}" onclick="trackContact('${r.id}')">تواصل عبر واتساب</a>`:""}
-      <button class="btn btn-outline" onclick="closeModal('detailModal');openReport('${r.id}')">إبلاغ عن الإعلان</button>
-    </div>
-  `;
-  openModal("detailModal");
-}
-
-async function trackContact(id){
-  const r=allRows.find(x=>String(x.id)===String(id));
-  await trackEvent(id,"contact");
-  if(r){r.contact_clicks=(Number(r.contact_clicks)||0)+1;applyFilters();}
+function shareListing(id){
+ const p=posts.find(x=>String(x.id)===String(id));if(!p)return;
+ const url=location.origin+location.pathname+"?id="+encodeURIComponent(p.id);
+ const text=`${p.name} — ${p.price?Number(p.price).toLocaleString("ar-DZ")+" دج":"عند التواصل"} (${p.wilaya||"الجزائر"}) عبر حاجتي DZ`;
+ if(navigator.share){navigator.share({title:p.name,text,url}).catch(()=>{});}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text+"\n"+url).then(()=>showToast("تم نسخ رابط الإعلان"),()=>showToast("تعذر النسخ"));}
 }
 
 function openReport(id){
-  document.getElementById("rListingId").value=id;
-  document.getElementById("rNotes").value="";
-  document.getElementById("reportMsg").textContent="";
-  openModal("reportModal");
+ const p=posts.find(x=>String(x.id)===String(id));if(!p)return;
+ currentReportListing=p;
+ document.getElementById("reportTargetTitle").textContent="بلاغ بخصوص: "+p.name;
+ document.getElementById("reportNotes").value="";
+ document.getElementById("reportModal").classList.remove("hidden");
 }
-
 async function submitReport(e){
-  e.preventDefault();
-  const msg=document.getElementById("reportMsg");
-  msg.textContent="جارٍ إرسال البلاغ...";
-  const payload={
-    listing_id:document.getElementById("rListingId").value,
-    reason:document.getElementById("rReason").value,
-    notes:document.getElementById("rNotes").value.trim()||null
-  };
-  try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/reports`,{
-      method:"POST",
-      headers:pubHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),
-      body:JSON.stringify(payload)
-    });
-    if(!res.ok)throw new Error("تعذر إرسال البلاغ، تحقق من صلاحيات الجدول.");
-    msg.textContent="تم إرسال البلاغ بنجاح وسيراجعه فريق الإدارة.";
-    setTimeout(()=>closeModal("reportModal"),900);
-  }catch(err){
-    msg.textContent=err.message;
-  }
+ e.preventDefault();
+ if(!currentReportListing)return;
+ const reason=document.getElementById("reportReason").value;
+ const notes=document.getElementById("reportNotes").value.trim()||null;
+ try{
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/${REPORTS_TABLE}`,{
+   method:"POST",headers:headers({"Content-Type":"application/json","Prefer":"return=minimal"}),
+   body:JSON.stringify({listing_id:currentReportListing.id,reason,notes})
+  });
+  if(!res.ok)throw new Error(await res.text());
+  closeModal("reportModal");
+  showToast("تم إرسال بلاغك إلى قاعدة البيانات للمراجعة");
+ }catch(err){
+  const list=JSON.parse(localStorage.getItem("hajati_reports_fallback")||"[]");
+  list.push({listing_id:currentReportListing.id,reason,notes,at:new Date().toISOString()});
+  localStorage.setItem("hajati_reports_fallback",JSON.stringify(list));
+  closeModal("reportModal");
+  showToast("حُفظ البلاغ محلياً مؤقتاً (راجع صلاحيات جدول reports)");
+ }
 }
 
-async function submitListing(e){
-  e.preventDefault();
-  const msg=document.getElementById("postMsg");
-  msg.textContent="جارٍ الإرسال...";
-  const payload={
-    title:document.getElementById("pTitle").value.trim(),
-    wilaya:document.getElementById("pWilaya").value.trim(),
-    category:document.getElementById("pCat").value.trim(),
-    price:document.getElementById("pPrice").value?Number(document.getElementById("pPrice").value):null,
-    owner_name:document.getElementById("pOwner").value.trim(),
-    phone:document.getElementById("pPhone").value.trim(),
-    description:document.getElementById("pDesc").value.trim()||null,
-    status:"pending"
-  };
-  try{
-    const res=await fetch(`${SUPABASE_URL}/rest/v1/listings`,{
-      method:"POST",
-      headers:pubHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),
-      body:JSON.stringify(payload)
-    });
-    if(!res.ok)throw new Error("تعذر إرسال الإعلان، راجع سياسات الإدراج في Supabase.");
-    msg.textContent="تم إرسال إعلانك وهو الآن قيد المراجعة.";
-    e.target.reset();
-    setTimeout(()=>closeModal("postModal"),1100);
-  }catch(err){
-    msg.textContent=err.message;
-  }
+function openOwnerModal(){document.getElementById("ownerModal").classList.remove("hidden")}
+function copyField(id){const el=document.getElementById(id);el.select();el.setSelectionRange(0,999);navigator.clipboard&&navigator.clipboard.writeText(el.value).then(()=>showToast("تم النسخ"),()=>showToast("انسخ يدوياً"))}
+function makeOwnerToken(){const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";const bytes=new Uint8Array(26);crypto.getRandomValues(bytes);return Array.from(bytes,b=>alphabet[b&31]).join("")}
+function ownerPayload(){return {post_type:document.getElementById("editPostType").value,category:document.getElementById("editCategory").value,title:document.getElementById("editTitle").value.trim(),description:document.getElementById("editDesc").value.trim()||null,wilaya:document.getElementById("editWilaya").value,town:document.getElementById("editTown").value.trim()||null,price:document.getElementById("editPrice").value||null,phone:document.getElementById("editPhone").value.trim()||null,owner_name:document.getElementById("editOwner").value.trim()}}
+async function ownerLoad(){
+ const id=document.getElementById("ownerListingId").value.trim(),token=document.getElementById("ownerToken").value.trim(),msg=document.getElementById("ownerMessage");
+ msg.textContent="جارٍ التحقق من رمز الملكية...";
+ if(!id||!/^[A-Z2-7]{26}$/.test(token)){msg.textContent="تحقق من رقم الإعلان ورمز الملكية (26 حرفًا كبيرًا/رقمًا).";return}
+ try{
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/hajati_get_listing`,{method:"POST",headers:headers({"Content-Type":"application/json"}),body:JSON.stringify({p_id:id,p_token:token})});
+  if(!r.ok)throw new Error(await r.text());const data=await r.json();const row=Array.isArray(data)?data[0]:data;
+  if(!row){msg.textContent="لم نعثر على الإعلان أو أن رمز الملكية غير صحيح.";return}
+  ["editPostType","editCategory","editTitle","editDesc","editWilaya","editTown","editPrice","editPhone","editOwner"].forEach(k=>{
+   const map={editPostType:"post_type",editCategory:"category",editTitle:"title",editDesc:"description",editWilaya:"wilaya",editTown:"town",editPrice:"price",editPhone:"phone",editOwner:"owner_name"};
+   document.getElementById(k).value=row[map[k]]||"";
+  });
+  document.getElementById("ownerEditArea").classList.remove("hidden");msg.textContent="تم التحقق من الملكية.";
+ }catch(e){msg.textContent="تعذر استرجاع الإعلان: "+(e.message||"خطأ")}
+}
+async function ownerSaveEdit(){
+ const id=document.getElementById("ownerListingId").value.trim(),token=document.getElementById("ownerToken").value.trim(),payload=ownerPayload(),msg=document.getElementById("ownerMessage");
+ if(!payload.title||!payload.owner_name||!payload.wilaya){msg.textContent="العنوان والولاية واسم صاحب الإعلان مطلوبة.";return}
+ if(!confirm("سيعاد الإعلان إلى انتظار مراجعة الإدارة بعد التعديل. هل تتابع؟"))return;
+ try{const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/hajati_edit_listing`,{method:"POST",headers:headers({"Content-Type":"application/json"}),body:JSON.stringify({p_id:id,p_listing:payload,p_token:token})});if(!r.ok)throw new Error(await r.text());msg.textContent=(await r.json())===true?"تم حفظ التعديل وإرساله للمراجعة.":"رمز الملكية غير صحيح."}catch(e){msg.textContent="تعذر الحفظ: "+(e.message||"خطأ")}
+}
+async function ownerDelete(){
+ const id=document.getElementById("ownerListingId").value.trim(),token=document.getElementById("ownerToken").value.trim(),msg=document.getElementById("ownerMessage");
+ if(!id||!/^[A-Z2-7]{26}$/.test(token)){msg.textContent="أدخل رقم الإعلان ورمز الملكية الصحيح.";return}
+ if(!confirm("سيُحذف الإعلان نهائيًا. هل أنت متأكد؟"))return;
+ try{const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/hajati_delete_listing`,{method:"POST",headers:headers({"Content-Type":"application/json"}),body:JSON.stringify({p_id:id,p_token:token})});if(!r.ok)throw new Error(await r.text());const ok=await r.json();msg.textContent=ok===true?"تم حذف الإعلان بنجاح.":"لم يتم الحذف.";if(ok===true)document.getElementById("ownerEditArea").classList.add("hidden")}catch(e){msg.textContent="تعذر الحذف: "+(e.message||"خطأ")}
 }
 
+async function compressImage(file,maxDim=1280,quality=0.82){
+ return new Promise(resolve=>{
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{URL.revokeObjectURL(url);let {width,height}=img;if(width>maxDim||height>maxDim){if(width>height){height=Math.round(height*(maxDim/width));width=maxDim}else{width=Math.round(width*(maxDim/height));height=maxDim}}const c=document.createElement("canvas");c.width=width;c.height=height;c.getContext("2d").drawImage(img,0,0,width,height);c.toBlob(b=>resolve(!b||b.size>=file.size?file:new File([b],file.name.replace(/\.[^.]+$/,".webp"),{type:"image/webp"})),"image/webp",quality)};
+  img.onerror=()=>{URL.revokeObjectURL(url);resolve(file)};img.src=url;
+ });
+}
+function openPost(type){document.getElementById("postType").value=type;document.getElementById("postTitle").textContent=type==="request"?"أضف طلباً":"أضف إعلاناً";document.getElementById("postModal").classList.remove("hidden")}
+function closeModal(id){document.getElementById(id).classList.add("hidden")}
+
+document.getElementById("postImage").addEventListener("change",async function(){
+ const file=this.files&&this.files[0],preview=document.getElementById("postImagePreview"),help=document.getElementById("imageOptHelp");
+ optimizedImageFile=null;if(selectedImagePreviewUrl){URL.revokeObjectURL(selectedImagePreviewUrl);selectedImagePreviewUrl=""}
+ if(!file){preview.style.display="none";preview.removeAttribute("src");return}
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type)){alert("اختر صورة بصيغة JPG أو PNG أو WEBP.");this.value="";return}
+ if(file.size>6*1024*1024){alert("حجم الصورة كبير جداً.");this.value="";return}
+ help.textContent="جارٍ ضغط الصورة…";optimizedImageFile=await compressImage(file);
+ help.textContent=`جاهزة للرفع (${Math.round(optimizedImageFile.size/1024)} ك.ب).`;
+ selectedImagePreviewUrl=URL.createObjectURL(optimizedImageFile);preview.src=selectedImagePreviewUrl;preview.style.display="block";
+});
+
+async function uploadListingImage(file){
+ if(!file)return null;const ext=({"image/jpeg":"jpg","image/png":"png","image/webp":"webp"})[file.type]||"webp";
+ const path=`${Date.now()}-${Math.random().toString(36).slice(2,10)}.${ext}`;
+ const up=await fetch(`${SUPABASE_URL}/storage/v1/object/${IMAGE_BUCKET}/${path}`,{method:"POST",headers:headers({"Content-Type":file.type,"x-upsert":"false"}),body:file});
+ if(!up.ok)throw new Error(await up.text());return `${SUPABASE_URL}/storage/v1/object/public/${IMAGE_BUCKET}/${path}`;
+}
+
+async function savePost(e){
+ e.preventDefault();if(!connectionReady){alert("الاتصال بقاعدة البيانات غير متاح حالياً.");return}
+ const payload={post_type:document.getElementById("postType").value,category:document.getElementById("postCategory").value,title:document.getElementById("postName").value.trim(),description:document.getElementById("postDesc").value.trim()||null,wilaya:document.getElementById("postWilaya").value,town:document.getElementById("postTown").value.trim()||null,price:document.getElementById("postPrice").value||null,phone:document.getElementById("postPhone").value.trim()||null,owner_name:document.getElementById("postOwner").value.trim(),status:"pending"};
+ const imageFile=optimizedImageFile||document.getElementById("postImage").files[0]||null,btn=e.target.querySelector('button[type="submit"]');
+ try{
+  btn.disabled=true;btn.textContent="جارٍ الإرسال...";if(imageFile)payload.image_url=await uploadListingImage(imageFile);
+  const ownerToken=makeOwnerToken();
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/rpc/hajati_create_listing`,{method:"POST",headers:headers({"Content-Type":"application/json"}),body:JSON.stringify({p_listing:payload,p_token:ownerToken})});
+  if(!res.ok)throw new Error(await res.text());const listingId=await res.json();if(!listingId)throw new Error("لم يُرجع رقم الإعلان.");
+  document.getElementById("receiptId").value=listingId;document.getElementById("receiptToken").value=ownerToken;
+  e.target.reset();optimizedImageFile=null;document.getElementById("postImagePreview").style.display="none";
+  closeModal("postModal");document.getElementById("postReceiptModal").classList.remove("hidden");
+ }catch(err){alert("تعذر إرسال المنشور: "+(err.message||"خطأ"))}finally{btn.disabled=false;btn.textContent="نشر الإعلان للمراجعة"}
+}
+
+function formatDzPhone(raw){
+ let n=String(raw||"").replace(/\D/g,"");
+ if(n.startsWith("00213"))n=n.slice(2);
+ if(n.startsWith("0")&&n.length===10)n="213"+n.slice(1);
+ else if(!n.startsWith("213")&&n.length===9)n="213"+n;
+ return n;
+}
+function contact(id){
+ const p=posts.find(x=>String(x.id)===String(id));if(!p)return;
+ if(!p.phone){showToast("لم يضف صاحب الإعلان رقم تواصل");return}
+ trackEvent(p.id,"contact");
+ let n=formatDzPhone(p.phone);
+ window.open("https://wa.me/"+n+"?text="+encodeURIComponent("مرحباً، تواصلت معك عبر منصة حاجتي DZ بخصوص: "+p.name),"_blank");
+}
+
+fillWilayas();const ew=document.getElementById("editWilaya");if(ew)ew.innerHTML=document.getElementById("postWilaya").innerHTML;
+renderCats();document.getElementById("year").textContent=new Date().getFullYear();
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-back:not(.hidden)").forEach(m=>m.classList.add("hidden"))});
 loadListings();
 </script>
 </body>

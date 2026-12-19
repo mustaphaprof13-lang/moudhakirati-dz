@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>إدارة حاجتي DZ</title>
+<style>
+:root{--green:#075b35;--green2:#087a43;--gold:#e4bd48;--bg:#f4f7f8;--ink:#18231f;--muted:#5f6f68;--line:#dfe7e2;--danger:#a33b36}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+.top{background:linear-gradient(105deg,#053d24,#087a43);color:#fff;padding:14px 4%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--gold)}
+.wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(22,61,40,0.07);margin-bottom:14px}
+.field{width:100%;padding:10px 13px;border:1px solid var(--line);border-radius:10px;margin-top:4px}
+.btn{border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.btn-green{background:var(--green2);color:#fff}.btn-danger{background:#fff0ef;color:var(--danger);border:1px solid #f7d2cf}.btn-outline{background:#fff;border:1px solid var(--line);color:var(--green)}.btn-gold{background:var(--gold);color:#17271f}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tab{background:#eaf2ed;border:0;border-radius:10px;padding:8px 14px;font-weight:800;color:var(--green);cursor:pointer}.tab.active{background:var(--green);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:24px;color:var(--green2)}
+.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><strong>🛡️ لوحة إدارة حاجتي DZ</strong> <span class="muted" style="color:#d7ece0">· مسار مستقل للمدير</span></div>
+  <div style="display:flex;gap:8px"><a class="btn btn-outline" href="index.html">العودة للمنصة</a><button class="btn btn-gold hidden" id="logoutBtn" onclick="logout()">خروج</button></div>
+</header>
+<main class="wrap">
+  <div class="card" id="loginBox" style="max-width:440px;margin:30px auto">
+    <h2 style="margin:0 0 8px;color:var(--green)">تسجيل دخول المدير</h2>
+    <form onsubmit="login(event)">
+      <label>البريد الإلكتروني</label><input class="field" id="email" type="email" required>
+      <label style="margin-top:10px;display:block">كلمة المرور</label><input class="field" id="password" type="password" required>
+      <button class="btn btn-green" style="width:100%;justify-content:center;margin-top:14px">دخول</button>
+    </form>
+    <p class="muted" id="loginMsg"></p>
+  </div>
+
+  <div id="dashBox" class="hidden">
+    <div class="stats" id="stats"></div>
+    <div class="tabs">
+      <button class="tab active" data-t="pending" onclick="setTab('pending')">قيد المراجعة</button>
+      <button class="tab" data-t="approved" onclick="setTab('approved')">مقبولة</button>
+      <button class="tab" data-t="rejected" onclick="setTab('rejected')">مرفوضة</button>
+      <button class="tab" data-t="reports" onclick="setTab('reports')">البلاغات</button>
+    </div>
+    <div id="content"></div>
+  </div>
+</main>
+<script>
+const SUPABASE_URL="https://bqlhlgjuajfdkbslyrft.supabase.co";
+const SUPABASE_KEY="sb_publishable_0BDLWmeXS7lAicl2GcguEQ_dSMvaaEA";
+let token="",rows=[],reports=[],tab="pending";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const aHeaders=(x={})=>({"apikey":SUPABASE_KEY,"Authorization":"Bearer "+token,...x});
+
+async function login(e){
+ e.preventDefault();const msg=document.getElementById("loginMsg");msg.textContent="جارٍ التحقق...";
+ try{
+  const lr=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify({email:email.value.trim(),password:password.value})});
+  const ld=await lr.json();if(!lr.ok)throw new Error(ld.msg||ld.message||"فشل الدخول");
+  const rr=await fetch(`${SUPABASE_URL}/rest/v1/admin_users?select=user_id&user_id=eq.${encodeURIComponent(ld.user.id)}`,{headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+ld.access_token}});
+  const roles=await rr.json();if(!roles.length)throw new Error("الحساب ليس مديراً مخولاً.");
+  token=ld.access_token;loginBox.classList.add("hidden");dashBox.classList.remove("hidden");logoutBtn.classList.remove("hidden");
+  await refreshAll();
+ }catch(err){msg.textContent=err.message}
+}
+function logout(){token="";dashBox.classList.add("hidden");loginBox.classList.remove("hidden");logoutBtn.classList.add("hidden");password.value=""}
+async function refreshAll(){
+ const [r1,r2]=await Promise.all([
+  fetch(`${SUPABASE_URL}/rest/v1/listings?select=*&order=created_at.desc`,{headers:aHeaders()}),
+  fetch(`${SUPABASE_URL}/rest/v1/reports?select=*&order=created_at.desc`,{headers:aHeaders()})
+ ]);
+ rows=r1.ok?await r1.json():[];reports=r2.ok?await r2.json():[];
+ renderStats();renderContent();
+}
+function renderStats(){
+ const p=rows.filter(r=>r.status==="pending").length,a=rows.filter(r=>r.status==="approved").length,op=reports.filter(r=>r.status==="open").length;
+ stats.innerHTML=`<div class="stat"><strong>${rows.length}</strong><span class="muted">إجمالي الإعلانات</span></div><div class="stat"><strong>${p}</strong><span class="muted">قيد المراجعة</span></div><div class="stat"><strong>${a}</strong><span class="muted">مقبولة</span></div><div class="stat"><strong>${op}</strong><span class="muted">بلاغات مفتوحة</span></div>`;
+}
+function setTab(t){tab=t;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.t===t));renderContent()}
+function renderContent(){
+ if(tab==="reports"){
+  content.innerHTML=reports.length?reports.map(r=>`<div class="card"><strong>سبب البلاغ:</strong> ${esc(r.reason)} <span class="muted">(${esc(r.status)})</span><p class="muted">${esc(r.notes||"بدون ملاحظات")}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-green" onclick="setReport('${r.id}','reviewed')">تمت المراجعة</button><button class="btn btn-outline" onclick="setReport('${r.id}','dismissed')">تجاهل</button><button class="btn btn-danger" onclick="modListing('${r.listing_id}','rejected')">رفض الإعلان</button></div></div>`).join(""):`<div class="card muted">لا توجد بلاغات.</div>`;
+  return;
+ }
+ const list=rows.filter(r=>r.status===tab);
+ content.innerHTML=list.length?list.map(r=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>${esc(r.title)}</strong><span class="muted">👁️ ${r.views_count||0} · 💬 ${r.contact_clicks||0}</span></div><p class="muted">${esc(r.wilaya||"")} · ${esc(r.category||"")} · ${esc(r.owner_name||"")}</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-green" onclick="modListing('${r.id}','approved')">قبول</button><button class="btn btn-danger" onclick="modListing('${r.id}','rejected')">رفض</button><button class="btn btn-outline" onclick="toggleVerify('${r.id}',${!r.is_verified})">${r.is_verified?"إلغاء التوثيق":"توثيق ✓"}</button><button class="btn btn-gold" onclick="setSeller('${r.id}','${r.seller_type==="shop"?"individual":"shop"}')">نوع: ${r.seller_type==="shop"?"متجر":"فرد"}</button></div></div>`).join(""):`<div class="card muted">لا توجد إعلانات في هذه القائمة.</div>`;
+}
+async function patch(table,id,body){await fetch(`${SUPABASE_URL}/rest/v1/${table}?id=eq.${encodeURIComponent(id)}`,{method:"PATCH",headers:aHeaders({"Content-Type":"application/json","Prefer":"return=minimal"}),body:JSON.stringify(body)});await refreshAll()}
+const modListing=(id,status)=>patch("listings",id,{status});
+const toggleVerify=(id,is_verified)=>patch("listings",id,{is_verified});
+const setSeller=(id,seller_type)=>patch("listings",id,{seller_type});
+const setReport=(id,status)=>patch("reports",id,{status});
+</script>
+</body>
+</html>

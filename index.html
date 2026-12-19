@@ -135,10 +135,10 @@ button{cursor:pointer}
 .panel{background:linear-gradient(110deg,#e4f7e4,#fff);border:1px solid #d8ead8;border-radius:18px;padding:22px;margin-top:22px;box-shadow:var(--shadow)}
 .notice{background:#fff8e7;border:1px solid #f0dfb4;color:#59471f;padding:12px 14px;border-radius:12px;font-size:12.5px;margin:14px 0}
 
-.trust-strip{background:linear-gradient(105deg,#fbf3d5 0%,#f6ebc4 64%,#065632 64.2%,#098749 100%);border-top:3px solid var(--gold);padding:16px 3.5%;margin-top:30px;box-shadow:0 -4px 16px rgba(0,0,0,0.05)}
+.trust-strip{background:linear-gradient(105deg,#06452b 0%,#086d3d 64%,#053d24 64.2%,#075b35 100%);border-top:3px solid var(--gold);padding:16px 3.5%;margin-top:30px;box-shadow:0 -4px 16px rgba(0,0,0,0.08);color:#fff}
 .trust-inner{max-width:1420px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.trust-items{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;font-weight:900;color:#173123}
-.trust-item{display:inline-flex;align-items:center;gap:6px;border-left:1px solid #d8c796;padding-left:16px}
+.trust-items{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;font-weight:900;color:#ffffff}
+.trust-item{display:inline-flex;align-items:center;gap:6px;border-left:1px solid rgba(255,255,255,0.28);padding-left:16px}
 .trust-item:last-child{border-left:0;padding-left:0}
 .trust-brand{color:#fff;font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px}
 .trust-brand span{color:#f5d664}
@@ -167,9 +167,30 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
 
 @media(max-width:1180px){.market-layout{grid-template-columns:1fr}.promo-side{display:none}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.cats{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:1180px){.search{grid-template-columns:repeat(3,minmax(0,1fr));border-radius:20px}.search .field{border:1px solid var(--line);border-radius:12px;background:#fff}.search button{grid-column:1/-1}}
-@media(max-width:900px){.search{grid-template-columns:1fr 1fr;border-radius:18px}.search .field{border:1px solid var(--line);border-radius:12px;background:#fff}.search button{grid-column:1/-1}.trust-strip{background:#f7eed0}.trust-brand{color:var(--green)}}
-@media(max-width:700px){.top{justify-content:center;text-align:center;position:static}.main-nav{justify-content:center;font-size:13px}.cats-strip-wrap{margin-top:12px}.cats{grid-template-columns:repeat(3,1fr);gap:8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-media{height:135px}.form-grid,.detail-meta-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.search{grid-template-columns:1fr 1fr;border-radius:18px}.search .field{border:1px solid var(--line);border-radius:12px;background:#fff}.search button{grid-column:1/-1}.trust-strip{background:linear-gradient(135deg,#06452b,#087a43);color:#fff}.trust-brand{color:#ffe47a}}
+@media(max-width:700px){
+  .top{justify-content:space-between;text-align:right;position:sticky;top:0;z-index:20;padding:8px 3%;gap:8px}
+  .brand-logo-svg{width:40px;height:34px}
+  .brand{font-size:20px}
+  .brand small{display:none}
+  .main-nav{order:3;width:100%;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;font-size:12.5px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .main-nav::-webkit-scrollbar{display:none}
+  .main-nav a{white-space:nowrap;flex-shrink:0;padding:6px 9px}
+  .top-actions .btn{white-space:nowrap;flex-shrink:0}
+  .cats-strip-wrap{margin-top:12px}
+  .cats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card-media{height:135px}
+  .form-grid,.detail-meta-grid{grid-template-columns:1fr}
+}
 @media(max-width:420px){.cards{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}}
+
+.adv-toggle-btn{display:none;margin:8px auto 0;background:rgba(255,255,255,0.95);color:var(--green);border:1.5px solid var(--gold);border-radius:999px;padding:6px 14px;font-size:12.5px;font-weight:900}
+@media(max-width:900px){
+  .adv-toggle-btn{display:inline-flex;align-items:center;gap:6px}
+  .search.compact-collapsed .adv-filter{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -228,14 +249,15 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
         <option value="">كل الأقسام</option><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option>
         <option>تعليم وتكوين</option><option>سكن وعقار</option><option>نقل</option><option>مساعدة واحتياجات اجتماعية</option><option>أخرى</option>
       </select>
-      <select id="subKind" class="field" aria-label="الفروع" onchange="syncSubCatFromSelect()">
+      <select id="subKind" class="field adv-filter" aria-label="الفروع" onchange="syncSubCatFromSelect()">
         <option value="">كل الفروع</option>
       </select>
       <select id="wilaya" class="field" aria-label="الولايات" onchange="onSearchWilayaChange()"><option value="">كل الولايات</option></select>
-      <select id="town" class="field" aria-label="البلديات" onchange="renderListings()"><option value="">كل البلديات</option></select>
+      <select id="town" class="field adv-filter" aria-label="البلديات" onchange="renderListings()"><option value="">كل البلديات</option></select>
       <input id="q" class="field" placeholder="ابحث عن منتج، خدمة أو بلدية..." oninput="renderListings()">
       <button class="btn btn-green" type="button" onclick="renderListings()">🔍 بحث الآن</button>
     </div>
+    <button class="adv-toggle-btn" id="advFilterToggle" type="button" onclick="toggleCompactFilters()">⚙️ فلاتر إضافية (الفرع والبلدية)</button>
   </div>
 </section>
 
@@ -893,6 +915,20 @@ function contact(id){
 fillWilayas();const ew=document.getElementById("editWilaya");if(ew){ew.innerHTML=document.getElementById("postWilaya").innerHTML;ew.addEventListener("change",e=>fillCommuneSelect("editTown",e.target.value,"اختر البلدية (اختياري)",""));}
 renderCats();renderSubCatsBar();fillPostSubCats(document.getElementById("postCategory").value,"");document.getElementById("year").textContent=new Date().getFullYear();
 document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-back:not(.hidden)").forEach(m=>m.classList.add("hidden"))});
+
+function toggleCompactFilters(){
+  const s=document.querySelector(".search"),btn=document.getElementById("advFilterToggle");
+  if(!s||!btn)return;
+  const collapsed=s.classList.toggle("compact-collapsed");
+  btn.textContent=collapsed?"⚙️ فلاتر إضافية (الفرع والبلدية)":"▲ إخفاء الفلاتر الإضافية";
+}
+(function(){
+  if(window.innerWidth<=900){
+    const s=document.querySelector(".search");
+    if(s)s.classList.add("compact-collapsed");
+  }
+})();
+
 loadListings();
 </script>
 </body>

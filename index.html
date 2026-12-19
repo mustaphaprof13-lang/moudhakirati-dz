@@ -192,7 +192,7 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
     <a href="#categoriesSection">▦ أقسام الإعلانات</a>
     <a href="#latestSection">أحدث الإعلانات</a>
     <a href="#needPanel">أضف طلباً</a>
-    <button class="btn btn-light btn-sm" type="button" onclick="openPost('offer')">🎧 مساعدة</button>
+    <button class="btn btn-light btn-sm" type="button" onclick="openHelpModal()">🎧 مساعدة</button>
   </nav>
   <div class="top-actions">
     <button class="btn btn-green" type="button" onclick="openPost('offer')">＋ أضف إعلاناً</button>
@@ -401,6 +401,30 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
  </div>
 </div>
 
+<div class="modal-back hidden" id="helpModal" onclick="if(event.target===this)closeModal('helpModal')">
+ <div class="modal" style="width:min(480px,100%)">
+  <div class="modal-head"><h2>مساعدة وتواصل مع الإدارة</h2><button class="x" onclick="closeModal('helpModal')">✕</button></div>
+  <p class="help">أرسل استفسارك أو ملاحظتك مباشرة إلى فريق حاجتي DZ وسنراجعها في أقرب وقت.</p>
+  <form id="helpForm" onsubmit="submitHelp(event)">
+   <div class="form-grid">
+    <div><label>الاسم</label><input class="field" id="helpName" required maxlength="60" placeholder="اسمك الكامل"></div>
+    <div><label>رقم الهاتف أو واتساب (اختياري)</label><input class="field" id="helpPhone" inputmode="tel" placeholder="0550123456"></div>
+    <div class="full"><label>الموضوع</label><select class="field" id="helpTopic" required>
+     <option value="استفسار عام">استفسار عام</option>
+     <option value="مشكلة في نشر أو تعديل إعلان">مشكلة في نشر أو تعديل إعلان</option>
+     <option value="فقدان رمز الملكية">فقدان رمز الملكية</option>
+     <option value="اقتراح أو شراكة">اقتراح أو شراكة</option>
+    </select></div>
+    <div class="full"><label>الرسالة</label><textarea class="field" id="helpMessage" rows="4" required maxlength="600" placeholder="اكتب رسالتك بوضوح..."></textarea></div>
+   </div>
+   <div style="display:flex;gap:8px;margin-top:14px">
+    <button class="btn btn-green" type="submit">إرسال الرسالة</button>
+    <button class="btn btn-outline" type="button" onclick="closeModal('helpModal')">إلغاء</button>
+   </div>
+  </form>
+ </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -556,6 +580,33 @@ async function submitReport(e){
  }
 }
 
+function openHelpModal(){document.getElementById("helpModal").classList.remove("hidden")}
+async function submitHelp(e){
+ e.preventDefault();
+ const payload={
+  name:document.getElementById("helpName").value.trim(),
+  phone:document.getElementById("helpPhone").value.trim()||null,
+  topic:document.getElementById("helpTopic").value,
+  message:document.getElementById("helpMessage").value.trim()
+ };
+ const btn=e.target.querySelector('button[type="submit"]');
+ try{
+  btn.disabled=true;btn.textContent="جارٍ الإرسال...";
+  const res=await fetch(`${SUPABASE_URL}/rest/v1/support_messages`,{
+   method:"POST",headers:headers({"Content-Type":"application/json","Prefer":"return=minimal"}),
+   body:JSON.stringify(payload)
+  });
+  if(!res.ok)throw new Error(await res.text());
+  e.target.reset();closeModal("helpModal");
+  showToast("تم إرسال رسالتك إلى الإدارة بنجاح");
+ }catch(_){
+  const list=JSON.parse(localStorage.getItem("hajati_help_fallback")||"[]");
+  list.push({...payload,at:new Date().toISOString()});
+  localStorage.setItem("hajati_help_fallback",JSON.stringify(list));
+  e.target.reset();closeModal("helpModal");
+  showToast("تم حفظ رسالتك محلياً مؤقتاً (راجع جدول support_messages)");
+ }finally{btn.disabled=false;btn.textContent="إرسال الرسالة"}
+}
 function openOwnerModal(){document.getElementById("ownerModal").classList.remove("hidden")}
 function copyField(id){const el=document.getElementById(id);el.select();el.setSelectionRange(0,999);navigator.clipboard&&navigator.clipboard.writeText(el.value).then(()=>showToast("تم النسخ"),()=>showToast("انسخ يدوياً"))}
 function makeOwnerToken(){const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";const bytes=new Uint8Array(26);crypto.getRandomValues(bytes);return Array.from(bytes,b=>alphabet[b&31]).join("")}

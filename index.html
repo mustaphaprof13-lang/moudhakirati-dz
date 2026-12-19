@@ -748,6 +748,13 @@ async function submitReport(e){
 }
 
 function openHelpModal(){document.getElementById("helpModal").classList.remove("hidden")}
+const ADMIN_WHATSAPP="213669453735";
+function openAdminWhatsApp(payload){
+ const text="رسالة دعم جديدة — حاجتي DZ\nالاسم: "+payload.name+"\nالهاتف: "+(payload.phone||"غير مضاف")+"\nالموضوع: "+payload.topic+"\nالرسالة: "+payload.message;
+ const url="https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent(text);
+ const win=window.open(url,"_blank","noopener,noreferrer");
+ if(!win){setTimeout(()=>{location.href=url;},250);}
+}
 async function submitHelp(e){
  e.preventDefault();
  const payload={
@@ -757,6 +764,7 @@ async function submitHelp(e){
   message:document.getElementById("helpMessage").value.trim()
  };
  const btn=e.target.querySelector('button[type="submit"]');
+ let savedToDb=false;
  try{
   btn.disabled=true;btn.textContent="جارٍ الإرسال...";
   const res=await fetch(`${SUPABASE_URL}/rest/v1/support_messages`,{
@@ -764,15 +772,17 @@ async function submitHelp(e){
    body:JSON.stringify(payload)
   });
   if(!res.ok)throw new Error(await res.text());
-  e.target.reset();closeModal("helpModal");
-  showToast("تم إرسال رسالتك إلى الإدارة بنجاح");
+  savedToDb=true;
  }catch(_){
   const list=JSON.parse(localStorage.getItem("hajati_help_fallback")||"[]");
   list.push({...payload,at:new Date().toISOString()});
   localStorage.setItem("hajati_help_fallback",JSON.stringify(list));
+ }finally{
+  btn.disabled=false;btn.textContent="إرسال الرسالة";
   e.target.reset();closeModal("helpModal");
-  showToast("تم حفظ رسالتك محلياً مؤقتاً (راجع جدول support_messages)");
- }finally{btn.disabled=false;btn.textContent="إرسال الرسالة"}
+  showToast(savedToDb?"تم حفظ الرسالة وجارٍ فتح واتساب...":"حُفظت محلياً وجارٍ فتح واتساب للإدارة...");
+  openAdminWhatsApp(payload);
+ }
 }
 function openOwnerModal(){document.getElementById("ownerModal").classList.remove("hidden")}
 function copyField(id){const el=document.getElementById(id);el.select();el.setSelectionRange(0,999);navigator.clipboard&&navigator.clipboard.writeText(el.value).then(()=>showToast("تم النسخ"),()=>showToast("انسخ يدوياً"))}

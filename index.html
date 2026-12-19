@@ -41,6 +41,7 @@ button{cursor:pointer}
 .btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(0,0,0,0.12)}
 .btn-light{background:#fff;color:var(--green2);border:1.5px solid var(--green2)}
 .btn-green{background:linear-gradient(180deg,#0c8d4c,#066b38);color:#fff}
+.btn-gold{background:linear-gradient(180deg,#f5d664,#dfb12e);color:#17271f;border:1.5px solid #c99b1c}
 .btn-outline{background:#fff;border:1px solid var(--line);color:var(--green)}
 .btn-danger{background:#fff0ef;color:var(--danger);border:1px solid #f7d2cf}
 .btn-sm{padding:6px 11px;font-size:12px;border-radius:10px}
@@ -52,7 +53,9 @@ button{cursor:pointer}
 .hero-headline{font-size:clamp(34px,5vw,58px);font-weight:900;margin:0;line-height:1.1;color:#076335;text-shadow:0 2px 0 #fff,0 6px 18px rgba(255,255,255,0.85)}
 .hero-headline span{color:#0b261b}
 .hero-badge{display:inline-block;margin:8px auto 6px;padding:6px 26px;border-radius:999px;background:linear-gradient(90deg,#06452b,#0b8246 50%,#06452b);color:#fff;font-size:clamp(15px,2.1vw,23px);font-weight:900;border:2px solid var(--gold);box-shadow:0 6px 18px rgba(0,0,0,0.16)}
-.hero-sub{margin:2px 0 18px;font-size:clamp(14px,1.8vw,20px);font-weight:900;color:#172b21;text-shadow:0 1px 0 #fff}
+.hero-ribbon-row{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:2px 0 16px}
+.hero-side-note{background:rgba(255,255,255,0.92);color:#065632;border:1.5px solid var(--gold);border-radius:999px;padding:3px 14px;font-size:13px;font-weight:900;box-shadow:0 3px 10px rgba(0,0,0,0.08)}
+.hero-sub{margin:0;font-size:clamp(14px,1.8vw,20px);font-weight:900;color:#172b21;text-shadow:0 1px 0 #fff}
 .hero-sub .dot{color:var(--gold);margin:0 6px}
 
 .search{display:grid;grid-template-columns:150px 150px 150px 150px minmax(0,1fr) auto;gap:8px;background:#fff;padding:7px;border-radius:999px;max-width:1180px;margin:0 auto;box-shadow:0 12px 28px rgba(0,40,22,0.18);border:2px solid #d5e6dc}
@@ -68,7 +71,7 @@ button{cursor:pointer}
 
 .wrap{max-width:1420px;margin:0 auto;padding:18px 22px 26px}
 .cats-strip-wrap{margin-top:-38px;position:relative;z-index:3}
-.cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .cat{background:#fff;border:1px solid #d9e4dd;border-radius:16px;padding:12px 8px;text-align:center;color:var(--ink);font-weight:800;font-size:12.5px;box-shadow:0 6px 18px rgba(22,61,40,0.08);transition:.15s;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .cat span{display:block;font-size:27px;margin-bottom:4px}
 .cat:hover,.cat.active{border-color:var(--green2);background:var(--mint);color:var(--green);transform:translateY(-2px)}
@@ -172,14 +175,8 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
 <body>
 
 <div class="utility-bar">
-  <div class="utility-left"><span>📍 الجزائر</span><span>🇩🇿</span></div>
-  <div class="utility-right">
-    <button class="utility-link" type="button" onclick="openOwnerModal()">👤 إدارة إعلاني</button>
-    <span>|</span>
-    <button class="utility-link" type="button" onclick="openPost('request')">＋ طلب خدمة</button>
-    <span>·</span>
-    <span>💛 مرحباً بكم في حاجتي DZ</span>
-  </div>
+  <div class="utility-left"><span>📍 الجزائر</span><span>🇩🇿</span><span>|</span><button class="utility-link" type="button" onclick="openOwnerModal()">👤 إدارة إعلاني</button><span>|</span><button class="utility-link" type="button" onclick="openPost('request')">＋ طلب خدمة</button></div>
+  <div class="utility-right"><span>💛 مرحباً بكم في حاجتي DZ</span></div>
 </div>
 
 <header class="top">
@@ -196,10 +193,11 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
     <a href="#categoriesSection">▦ أقسام الإعلانات</a>
     <a href="#latestSection">أحدث الإعلانات</a>
     <a href="#needPanel">أضف طلباً</a>
-    <button class="btn btn-light btn-sm" type="button" onclick="openHelpModal()">🎧 مساعدة</button>
+    <a href="#helpModal" onclick="event.preventDefault();openHelpModal()">✉ اتصل بنا</a>
   </nav>
   <div class="top-actions">
-    <button class="btn btn-green" type="button" onclick="openPost('offer')">＋ أضف إعلاناً</button>
+    <button class="btn btn-light btn-sm" type="button" onclick="openHelpModal()">🎧 مساعدة</button>
+    <a class="btn btn-gold btn-sm" href="admin.html">⚙ لوحة الإدارة</a>
   </div>
 </header>
 
@@ -221,7 +219,7 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
   <div class="hero-inner">
     <h1 class="hero-headline">حاجتي <span>DZ</span></h1>
     <div class="hero-badge">منصة الإعلانات المبوبة في الجزائر</div>
-    <p class="hero-sub">أعلن <span class="dot">•</span> ابحث <span class="dot">•</span> تواصل بكل سهولة وأمان</p>
+    <div class="hero-ribbon-row"><span class="hero-side-note">ما تحتاجه... تجده هنا!</span><p class="hero-sub">أعلن <span class="dot">•</span> ابحث <span class="dot">•</span> تواصل بكل سهولة وأمان</p></div>
     <div class="search">
       <select id="kind" class="field" aria-label="الأقسام" onchange="syncCatFromSelect()">
         <option value="">كل الأقسام</option><option>منتجات</option><option>خدمات</option><option>عمل وفرص</option>
@@ -276,7 +274,7 @@ label{font-size:13px;font-weight:800;display:block;margin-bottom:4px}
       <aside class="promo-side">
         <div class="promo-star">★</div>
         <h3>أحدث الإعلانات</h3>
-        <div class="promo-visual">📣</div>
+        <div class="promo-visual">📢</div>
         <h2>أضف إعلانك الآن</h2>
         <p>بكل سهولة ومجاناً في كل الجزائر</p>
         <button class="btn btn-green" type="button" onclick="openPost('offer')">＋ إنشاء إعلان جديد</button>
@@ -510,7 +508,18 @@ const communesByWilaya={
  "المغير":["المغير","جامعة","سيدي خليل","أم الطيور"],
  "المنيعة":["المنيعة","حاسي القارة","المنصورة"]
 };
-const cats=[["🛒","كل الأقسام"],["🛍️","منتجات"],["🧰","خدمات"],["💼","عمل وفرص"],["📚","تعليم وتكوين"],["🏠","سكن وعقار"],["🚗","نقل"],["🤝","مساعدة واحتياجات اجتماعية"]];
+const cats=[
+ ["🛒","كل الأقسام",""],
+ ["🤝","خدمات متنوعة","خدمات"],
+ ["💼","وظائف وخدمات","عمل وفرص"],
+ ["🛍️","الملابس والأزياء","منتجات"],
+ ["🛋️","المنزل والديكور","سكن وعقار"],
+ ["💻","الإلكترونيات والهواتف","منتجات"],
+ ["🏠","العقارات","سكن وعقار"],
+ ["🚗","السيارات ووسائل النقل","نقل"],
+ ["📚","تعليم وتكوين","تعليم وتكوين"],
+ ["•••","أخرى","أخرى"]
+];
 const subCats={
  "منتجات":["هواتف وإلكترونيات","ملابس وأحذية","أثاث ومفروشات","أجهزة كهرومنزلية","قطع غيار"],
  "خدمات":["كهرباء وسباكة","تصليح وصيانة","تنظيف","توصيل ونقل أغراض","تصميم وإعلام آلي"],
@@ -592,7 +601,7 @@ function fillWilayas(){
  document.getElementById("postWilaya").innerHTML='<option value="">اختر الولاية</option>'+wilayas.map(w=>`<option>${w}</option>`).join("");
  document.getElementById("postWilaya").addEventListener("change",e=>fillCommuneSelect("postTown",e.target.value,"اختر البلدية (اختياري)",""));
 }
-function renderCats(){document.getElementById("categories").innerHTML=cats.map(([icon,name])=>{const isAll=name==="كل الأقسام";const isActive=(isAll&&!activeCat)||activeCat===name;return `<button class="cat ${isActive?'active':''}" onclick="selectCat('${isAll?'':name}')"><span>${icon}</span>${name}</button>`}).join("")}
+function renderCats(){document.getElementById("categories").innerHTML=cats.map(([icon,label,catVal])=>{const isAll=catVal==="";const isActive=(isAll&&!activeCat)||activeCat===catVal;return `<button class="cat ${isActive?'active':''}" onclick="selectCat('${catVal}')"><span>${icon}</span>${label}</button>`}).join("")}
 function fillSubKindSelect(cat,selected=""){
  const sel=document.getElementById("subKind");
  const list=subCats[cat]||[];
